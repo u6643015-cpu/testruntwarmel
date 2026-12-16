@@ -123,37 +123,39 @@ img { display: block; max-width: 100%; }
 .suitcase-checklist input { margin: 0; accent-color: var(--gold-light); }
 
 .hero-gallery { position: relative; min-width: 0; width: min(100%, 455px); margin: 0 auto; }
-.hero-stage { position: relative; width: 100%; max-width: 390px; margin-inline: auto; aspect-ratio: .91; perspective: 920px; user-select: none; }
-.hero-sculpture { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--hero-tilt-x, 0deg)) rotateY(var(--hero-tilt-y, 0deg)); transition: transform 440ms var(--motion-ease); }
-.hero-flight-route { position: absolute; z-index: 1; inset: -3% -11%; width: 122%; height: 106%; overflow: visible; color: #eac880; pointer-events: none; transform: translateZ(12px); }
+.hero-stage { position: relative; width: 100%; max-width: 390px; margin-inline: auto; aspect-ratio: .91; perspective: 1100px; user-select: none; }
+.hero-sculpture { position: absolute; inset: 0; pointer-events: none; transform: rotateX(var(--hero-tilt-x, 0deg)) rotateY(var(--hero-tilt-y, 0deg)); transition: transform 440ms var(--motion-ease); }
+.hero-flight-route { position: absolute; z-index: 1; inset: -3% -11%; width: 122%; height: 106%; overflow: visible; color: #eac880; pointer-events: none; }
 #hero-flight-path { stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: .65; }
 .hero-flight-plane { fill: currentColor; }
-.hero-orbit { position: absolute; inset: 5% -7% 6%; border: 1px solid rgba(227,189,120,.49); border-radius: 50%; transform: translateZ(-48px) rotate(-31deg) scaleX(.88); }
+.hero-orbit { position: absolute; inset: 5% -7% 6%; border: 1px solid rgba(227,189,120,.49); border-radius: 50%; transform: rotate(-31deg) scaleX(.88); }
 .hero-orbit::after { content: ""; position: absolute; inset: -13px; border: 1px solid rgba(227,189,120,.25); border-radius: inherit; }
 .hero-orbit-signal { position: absolute; inset: -9px; border-radius: inherit; background: conic-gradient(from 35deg, transparent 12%, rgba(243,209,144,.9) 22%, transparent 41%, transparent 73%, rgba(243,209,144,.58) 83%, transparent 94%); mask-image: radial-gradient(ellipse closest-side, transparent calc(100% - 2px), #000 calc(100% - 1px)); }
 .hero-orbit-bead { position: absolute; z-index: 0; top: 0; left: 0; offset-path: ellipse(50% 50% at 50% 50%); offset-distance: 44%; width: 6px; height: 6px; border-radius: 50%; color: #ffe4ad; background: currentColor; box-shadow: 0 0 14px 3px rgba(225,173,89,.59); pointer-events: none; }
 @supports not (offset-path: ellipse(50% 50% at 50% 50%)) {
   .hero-orbit-bead { display: none; }
 }
-.hero-glint { position: absolute; top: 14%; left: 16%; z-index: 2; width: 11px; height: 11px; color: #ffe1a5; opacity: .82; transform: translateZ(45px) rotate(45deg); }
+.hero-glint { position: absolute; top: 14%; left: 16%; z-index: 2; width: 11px; height: 11px; color: #ffe1a5; opacity: .82; transform: rotate(45deg); }
 .hero-glint::before, .hero-glint::after { content: ""; position: absolute; top: 50%; left: 50%; background: currentColor; border-radius: 50%; transform: translate(-50%,-50%); }
 .hero-glint::before { width: 1px; height: 100%; }
 .hero-glint::after { width: 100%; height: 1px; }
 .hero-glint-low { top: 84%; left: 92%; width: 8px; height: 8px; opacity: .65; }
 .hero-arch-window::before { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(116deg, transparent 39%, rgba(255,230,181,.24) 49%, transparent 59%); opacity: 0; }
-.hero-arch { position: absolute; z-index: 1; inset: 1% 10%; display: grid; padding: 10px; border: 1px solid #e0bf80; border-radius: 45% 45% 42% 42% / 31% 31% 28% 28%; background: linear-gradient(140deg, #d8bc82 0%, #8e662e 29%, #e9cf96 50%, #82612e 82%); box-shadow: 0 20px 50px rgba(0,0,0,.38), 5px 5px 0 #75562b, inset 0 0 0 3px rgba(247,223,172,.28); transform: translateZ(22px); }
-.hero-arch-window { position: relative; isolation: isolate; min-width: 0; min-height: 0; overflow: hidden; border-radius: inherit; background: #163b30; }
+.hero-arch { --hero-window-radius: 45% 45% 42% 42% / 31% 31% 28% 28%; position: absolute; z-index: 2; inset: 1% 10%; display: grid; padding: 10px; border: 1px solid #e0bf80; border-radius: var(--hero-window-radius); background: linear-gradient(140deg, #d8bc82 0%, #8e662e 29%, #e9cf96 50%, #82612e 82%); box-shadow: 0 20px 50px rgba(0,0,0,.38), 5px 5px 0 #75562b, inset 0 0 0 3px rgba(247,223,172,.28); }
+.hero-arch-window { position: relative; isolation: isolate; min-width: 0; min-height: 0; overflow: hidden; border-radius: inherit; clip-path: inset(0 round var(--hero-window-radius)); background: #163b30; }
 .hero-window-shade { position: absolute; z-index: 4; inset: 0; pointer-events: none; transform: translateY(-103%); background: repeating-linear-gradient(0deg, transparent 0 14px, rgba(255,238,193,.07) 15px 16px), linear-gradient(140deg, #173b32, #272e25 78%, #946f3e); border-bottom: 2px solid #e3bd78; }
-.hero-scene-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; opacity: 0; scale: 1.045; transition: opacity 550ms ease, scale 850ms var(--motion-ease); }
-.hero-scene-image.active { opacity: 1; scale: 1; }
+.hero-photo-plane { position: absolute; inset: 0; }
+.hero-scene-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; visibility: hidden; }
+.hero-scene-image.active, .hero-scene-image.is-entering { visibility: visible; }
+.hero-scene-image.is-entering { z-index: 1; }
 .hero-scene-image[data-hero-image="Chiang Mai"] { object-position: 60% center; }
 .hero-scene-image[data-hero-image="Bangkok"] { object-position: 55% center; }
-.hero-reflection { position: absolute; z-index: 3; inset: -40%; opacity: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(255,229,175,.26), transparent 46%); transform: translate(var(--hero-reflection-x,0), var(--hero-reflection-y,0)); transition: transform 340ms var(--motion-ease), opacity 320ms ease; mix-blend-mode: screen; }
+.hero-reflection { position: absolute; z-index: 3; inset: -40%; opacity: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(255,229,175,.26), transparent 46%); transform: translate(var(--hero-reflection-x,0), var(--hero-reflection-y,0)); transition: transform 340ms var(--motion-ease), opacity 320ms ease; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero-stage:hover .hero-reflection { opacity: .85; }
+  .hero-stage:hover .hero-reflection { opacity: .67; }
 }
 .hero-arch-window::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 20px rgba(12,32,27,.35); background: linear-gradient(128deg, rgba(255,236,192,.2), transparent 39%); }
-.hero-compass { position: absolute; z-index: 2; top: 22%; right: 2%; display: grid; place-items: center; width: clamp(2.2rem, 4vw, 3.15rem); aspect-ratio: 1; border: 1px solid rgba(227,189,120,.68); border-radius: 50%; color: #f0cc86; background: #12352c; font-size: 1.3rem; box-shadow: 0 10px 22px rgba(0,0,0,.26); transform: translateZ(74px); }
+.hero-compass { position: absolute; z-index: 3; top: 22%; right: 2%; display: grid; place-items: center; width: clamp(2.2rem, 4vw, 3.15rem); aspect-ratio: 1; border: 1px solid rgba(227,189,120,.68); border-radius: 50%; color: #f0cc86; background: #12352c; font-size: 1.3rem; box-shadow: 0 10px 22px rgba(0,0,0,.26); }
 .hero-caption { position: relative; display: grid; gap: 8px; width: min(100%, 390px); margin: 15px auto 0; padding-top: 8px; border-top: 1px solid rgba(227,189,120,.32); }
 .hero-caption::before { content: ""; position: absolute; top: -1px; inset-inline: 0; height: 1px; background: linear-gradient(90deg, var(--gold-light), transparent 82%); transform-origin: left; }
 .hero-scene-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .27rem; }
@@ -196,7 +198,7 @@ img { display: block; max-width: 100%; }
   from { opacity: .4; transform: translateY(15px) scale(.975) rotate(-1.5deg); }
 }
 @keyframes compass-entrance {
-  from { opacity: .2; transform: translateZ(32px) translateY(10px) rotate(-22deg); }
+  from { opacity: .2; transform: translateY(10px) rotate(-22deg); }
 }
 @keyframes hero-atmosphere-in {
   from { opacity: .12; transform: translate(-8%, 11%) scale(.85); }
@@ -214,7 +216,7 @@ img { display: block; max-width: 100%; }
   50% { opacity: 1; scale: 1.25; }
 }
 @keyframes orbit-entrance {
-  from { opacity: .15; transform: translateZ(-48px) rotate(-53deg) scale(.95,.8); }
+  from { opacity: .15; transform: rotate(-53deg) scale(.95,.8); }
 }
 @keyframes orbit-travel {
   from { opacity: 0; offset-distance: 9%; }
@@ -229,7 +231,7 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-dawn { animation: hero-atmosphere-in 1800ms var(--motion-ease) backwards; }
   .hero-light-halo { animation: hero-atmosphere-in 2050ms 100ms var(--motion-ease) backwards; }
-  .hero-scene-image[data-hero-image="Krabi"] { animation: hero-landscape-in 1600ms var(--motion-ease) backwards; }
+  .hero-photo-plane { animation: hero-landscape-in 1600ms var(--motion-ease) backwards; }
   .hero-arch-window::before { animation: arch-light 1500ms 470ms var(--motion-ease) both; }
   .hero-orbit { animation: orbit-entrance 1450ms 120ms var(--motion-ease) backwards; }
   .hero-orbit-bead { animation: orbit-travel 1600ms 440ms var(--motion-ease) backwards; }

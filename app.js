@@ -1592,6 +1592,7 @@ const heroSceneAction = qs("[data-hero-destination]");
 const heroSceneMessage = qs(".hero-scene-message");
 const heroSceneKeys = { Krabi: "krabi", "Chiang Mai": "chiangMai", Bangkok: "bangkok" };
 let heroSceneRequest = 0;
+let heroImageTransition = null;
 const suitcase = qs("#travel-suitcase");
 const suitcaseSave = qs("#suitcase-save");
 const suitcaseList = qs("#suitcase-destinations");
@@ -1680,10 +1681,10 @@ heroStage.addEventListener("pointermove", (event) => {
   cancelAnimationFrame(heroTiltFrame);
   heroTiltFrame = requestAnimationFrame(() => {
     const bounds = heroStage.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    heroStage.style.setProperty("--hero-tilt-x", `${-y * 14}deg`);
-    heroStage.style.setProperty("--hero-tilt-y", `${x * 18}deg`);
+    const x = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width)) - 0.5;
+    const y = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height)) - 0.5;
+    heroStage.style.setProperty("--hero-tilt-x", `${-y * 11}deg`);
+    heroStage.style.setProperty("--hero-tilt-y", `${x * 13}deg`);
     heroStage.style.setProperty("--hero-reflection-x", `${x * 65}%`);
     heroStage.style.setProperty("--hero-reflection-y", `${y * 55}%`);
   });
@@ -1701,35 +1702,61 @@ function renderHeroSceneCopy() {
   heroSceneControls.setAttribute("aria-label", copy["hero.scenes"]);
 }
 
+function commitHeroScene(button, image) {
+  const scene = button.dataset.heroSceneChoice;
+  heroSceneImages.forEach((item) => item.classList.toggle("active", item === image));
+  hero.dataset.heroScene = scene;
+  heroSceneAction.dataset.heroDestination = scene;
+  heroSceneButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+  renderHeroSceneCopy();
+  renderSuitcase();
+  animateEntrance(heroSceneCaption, { distance: 5, duration: 350 });
+}
+
+function revealHeroScene(button, image) {
+  if (reducedMotion.matches || typeof image.animate !== "function") {
+    commitHeroScene(button, image);
+    return Promise.resolve();
+  }
+
+  // Keep the outgoing photo opaque below the incoming one for the entire fade.
+  image.classList.add("is-entering");
+  const animation = image.animate([{ opacity: 0 }, { opacity: 1 }], {
+    duration: 360,
+    easing: "ease-in-out",
+    fill: "both"
+  });
+  entranceAnimations.set(image, animation);
+  const finish = () => {
+    commitHeroScene(button, image);
+    image.classList.remove("is-entering");
+    animation.cancel();
+    heroImageTransition = null;
+  };
+  heroImageTransition = animation.finished.then(finish, finish);
+  return heroImageTransition;
+}
+
 heroSceneControls.hidden = false;
 heroSceneButtons.forEach((button) => button.addEventListener("click", async () => {
   const scene = button.dataset.heroSceneChoice;
   const request = ++heroSceneRequest;
-  heroSceneControls.removeAttribute("aria-busy");
   heroSceneMessage.hidden = true;
-  if (hero.dataset.heroScene === scene) return;
-  const image = heroSceneImages.find((item) => item.dataset.heroImage === scene);
   heroSceneControls.setAttribute("aria-busy", "true");
   try {
-    if (!image.getAttribute("src")) image.src = image.dataset.src;
+    const image = heroSceneImages.find((item) => item.dataset.heroImage === scene);
     await image.decode();
+    if (heroImageTransition) await heroImageTransition;
+    if (request === heroSceneRequest && hero.dataset.heroScene !== scene) {
+      await revealHeroScene(button, image);
+    }
   } catch {
     if (request !== heroSceneRequest) return;
-    if (image.dataset.src) image.removeAttribute("src");
     heroSceneMessage.textContent = l("The image couldn’t load. Try this destination again.", "โหลดภาพไม่สำเร็จ ลองเลือกจุดหมายนี้อีกครั้ง");
     heroSceneMessage.hidden = false;
-    heroSceneControls.removeAttribute("aria-busy");
-    return;
+  } finally {
+    if (request === heroSceneRequest) heroSceneControls.removeAttribute("aria-busy");
   }
-  if (request !== heroSceneRequest) return;
-  hero.dataset.heroScene = scene;
-  renderSuitcase();
-  heroSceneAction.dataset.heroDestination = scene;
-  heroSceneButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-  heroSceneImages.forEach((item) => item.classList.toggle("active", item === image));
-  renderHeroSceneCopy();
-  heroSceneControls.removeAttribute("aria-busy");
-  animateEntrance(heroSceneCaption, { distance: 5, duration: 350 });
 }));
 
 function animateEntrance(element, { distance = 8, opacity = 0.55, duration = 300, delay = 0 } = {}) {
