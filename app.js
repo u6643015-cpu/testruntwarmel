@@ -15,6 +15,8 @@ const translations = {
     "dest.search": "Search all 23 destinations",
     "planner.preferences": "Pickup, accessibility & requests", "planner.meals": "Meal planning", "planner.itinerary": "Preview or edit the itinerary", "planner.breakdown": "Price breakdown",
     "planner.itineraryDay": "Day-by-day itinerary", "planner.showDay": "Day to explore", "planner.resetDay": "Reset this day’s stops",
+    "rooms.source": "See hotel room details ↗", "rooms.standard": "Standard view", "rooms.city": "City view", "rooms.landscape": "Landscape / garden view", "rooms.mountain": "Mountain view", "rooms.river": "River view", "rooms.sea": "Sea view",
+    "confirmation.title": "Test booking complete", "confirmation.copy": "Your checkout preview is complete. No reservation was placed and no card was charged.", "confirmation.done": "Back to exploring",
     "planner.addStops": "Add a stop", "planner.customStop": "Custom place or activity", "planner.stopTime": "Time of day", "planner.addCustom": "Add custom stop",
     "journeys.eyebrow": "SIGNATURE STARTING POINTS", "journeys.title": "Stay for a day.<br>Remember it for years.", "journeys.copy": "Every journey is editable. Swap a place, extend a stay, choose a different table—nothing is fixed until you confirm.",
     "style.title": "Find your travel style", "style.intro": "Choose a destination and style to explore a sample route.",
@@ -40,6 +42,8 @@ const translations = {
     "dest.search": "ค้นหาจากจุดหมายทั้ง 23 แห่ง",
     "planner.preferences": "จุดรับ การเข้าถึง และคำขอ", "planner.meals": "วางแผนมื้ออาหาร", "planner.itinerary": "ดูหรือแก้ไขแผนเที่ยว", "planner.breakdown": "รายละเอียดค่าใช้จ่าย",
     "planner.itineraryDay": "แผนเที่ยวรายวัน", "planner.showDay": "เลือกวันที่ต้องการดู", "planner.resetDay": "คืนจุดแวะของวันนี้เป็นค่าแนะนำ",
+    "rooms.source": "ดูรายละเอียดห้องพักของโรงแรม ↗", "rooms.standard": "วิวมาตรฐาน", "rooms.city": "วิวเมือง", "rooms.landscape": "วิวทิวทัศน์หรือสวน", "rooms.mountain": "วิวภูเขา", "rooms.river": "วิวแม่น้ำ", "rooms.sea": "วิวทะเล",
+    "confirmation.title": "เสร็จสิ้นการจองทดสอบ", "confirmation.copy": "เสร็จสิ้นขั้นตอนทดลองชำระเงินแล้ว ไม่มีการจองจริงหรือเรียกเก็บเงินจากบัตร", "confirmation.done": "กลับไปสำรวจ",
     "planner.addStops": "เพิ่มจุดแวะ", "planner.customStop": "สถานที่หรือกิจกรรมที่กำหนดเอง", "planner.stopTime": "ช่วงเวลา", "planner.addCustom": "เพิ่มจุดแวะที่กำหนดเอง",
     "journeys.eyebrow": "ทริปแนะนำสำหรับเริ่มต้น", "journeys.title": "อยู่เพียงหนึ่งวัน<br>จดจำไปอีกหลายปี", "journeys.copy": "ทุกทริปแก้ไขได้ เปลี่ยนสถานที่ เพิ่มวัน หรือเลือกร้านใหม่ ทุกอย่างยืดหยุ่นจนกว่าคุณจะยืนยัน",
     "style.title": "ค้นหาสไตล์เที่ยวของคุณ", "style.intro": "เลือกจุดหมายและสไตล์เพื่อดูตัวอย่างเส้นทาง",
@@ -166,6 +170,49 @@ Object.values(hotelProfiles).forEach((profile) => {
     tier.rates.push(Math.round(((low + high) / 2) / 50) * 50);
   });
 });
+
+hotelCatalog.Phuket.budget.push("ibis Styles Phuket Bangtao");
+hotelProfiles.phuket.budget.rates.push(2050);
+
+// Special views are planning options based on published hotel room descriptions.
+const hotelRoomViews = {
+  "The Okura Prestige Bangkok": { views: ["city"], source: "https://www.okurabangkok.com/accommodation/deluxe" },
+  "Mandarin Oriental Bangkok": { views: ["city", "river"], source: "https://www.mandarinoriental.com/en/bangkok/chao-phraya-river/stay/deluxe-premier-room" },
+  "ibis Bangkok Siam": { views: ["city"], source: "https://all.accor.com/hotel/8016/index.en.shtml" },
+  "Raya Heritage": { views: ["landscape", "river"], source: "https://www.rayaheritage.com/en/pdf/Raya%20Heritage%20Brochure%202018_CHI.pdf" },
+  "Anantara Chiang Mai Resort": { views: ["river"], source: "https://www.anantara.com/en/chiang-mai/rooms/lanna-riverfront-suite" },
+  "Le Méridien Chiang Rai Resort": { views: ["landscape", "river"], source: "https://www.marriott.com/en-us/hotels/ceimd-le-meridien-chiang-rai-resort-thailand/rooms/" },
+  "Anantara Golden Triangle Elephant Camp & Resort": { views: ["landscape"], source: "https://www.anantara.com/en/golden-triangle-chiang-rai/rooms/deluxe-three-country-view-room" },
+  "Andaz Pattaya Jomtien Beach": { views: ["landscape", "sea"], source: "https://www.hyatt.com/andaz/en-US/utpaz-hyatt-andaz-pattaya-jomtien-beach/rooms" },
+  "Cape Dara Resort": { views: ["sea"], source: "https://capedarapattaya.com/accommodation/dara-deluxe-room/" },
+  "ibis Styles Phuket Bangtao": { views: ["city", "landscape"], source: "https://all.accor.com/hotel/C2H9/index.en.shtml" },
+  "The Nai Harn Phuket": { views: ["mountain", "sea"], source: "https://www.thenaiharn.com/accommodation/" },
+  "Rosewood Phuket": { views: ["sea"], source: "https://www.rosewoodhotels.com/en/phuket/accommodation" },
+  "Banyan Tree Krabi": { views: ["landscape", "sea"], source: "https://www.banyantree.com/thailand/krabi/accommodation" },
+  "Rayong Marriott Resort & Spa": { views: ["mountain", "sea"], source: "https://www.marriott.com/en-us/hotels/bkkrr-rayong-marriott-resort-and-spa/photos/" },
+  "Anantara Hua Hin Resort": { views: ["landscape", "sea"], source: "https://www.anantara.com/en/hua-hin/rooms" },
+  "The Standard, Hua Hin": { views: ["landscape"], source: "https://www.hyatt.com/the-standard/en-US/huash-the-standard-hua-hin/rooms" },
+  "Veranda Resort & Villas Hua Hin Cha Am": { views: ["sea"], source: "https://www.verandaresort.com/huahin-chaam/accommodation/veranda-at-sea-view-hotel/" },
+  "The FloatHouse River Kwai": { views: ["river"], source: "https://www.thefloathouseriverkwai.com/accommodation/panoramic-floating-villa/" },
+  "Four Seasons Resort Koh Samui": { views: ["sea"], source: "https://www.fourseasons.com/kohsamui/accommodations/" },
+  "Royal Hills Golf Resort & Spa": { views: ["landscape", "mountain"], source: "https://www.royalhillsresort.com/en/stay.html" },
+  "Pino Latte Resort & Hotel": { views: ["mountain"], source: "https://www.pinolatte.com/" },
+  "The Blue Sky Resort Khao Kho": { views: ["landscape"], source: "https://www.theblueskyresort.com/khaokho/en/room/" },
+  "InterContinental Khao Yai Resort": { views: ["landscape"], source: "https://www.ihg.com/intercontinental/hotels/us/en/khao-yai/bkksw/hoteldetail/rooms" },
+  "SAii Phi Phi Island Village": { views: ["landscape", "sea"], source: "https://www.saiihotels.com/phiphiisland-village/accommodation/deluxe-garden-bungalow/" },
+  "Anantara Rasananda Koh Phangan Villas": { views: ["sea"], source: "https://www.anantara.com/en/rasananda-koh-phangan/rooms/ocean-pool-suite" },
+  "KC Grande Resort Koh Chang": { views: ["sea"], source: "https://www.kckohchang.com/accommodations" },
+  "Cape Shark Villas": { views: ["sea"], source: "https://www.capesharkvillas.com/pool-villas" },
+  "Ten Moons Lipe Resort": { views: ["sea"], source: "https://www.tenmoonsliperesort.com/accommodation/beachfront-bungalow/" },
+  "Ao Prao Resort": { views: ["sea"], source: "https://www.aopraoresort.com/stay/" },
+  "Sala Ayutthaya": { views: ["river"], source: "https://www.salahospitality.com/ayutthaya/rooms/deluxe-river-view/" },
+  "Sriwilai Sukhothai": { views: ["landscape"], source: "https://new.sriwilaisukhothai.com/rooms/deluxe" },
+  "Suntosa Resort": { views: ["sea"], source: "https://www.suntosaresort.com/" }
+};
+
+function roomViewsFor(hotelName) {
+  return ["standard", ...(hotelRoomViews[hotelName]?.views || [])];
+}
 
 const vehicleCatalog = {
   moto: [
@@ -301,7 +348,7 @@ const pricing = {
     premium: { label: "Premium", perGuestDay: 2650, activityPerGuestDay: 850 }
   },
   roomCategoryMultipliers: { normal: 1, family: 1.6, presidential: 4 },
-  roomViewMultipliers: { standard: 1, landscape: 1.1, mountain: 1.15, sea: 1.25 }
+  roomViewMultipliers: { standard: 1, city: 1.05, landscape: 1.1, mountain: 1.15, river: 1.15, sea: 1.25 }
 };
 
 const budgetProfiles = {
@@ -458,11 +505,7 @@ const plannerStaticCopy = [
   ["#room-category option[value='normal']", "Normal room · base rate", "ห้องปกติ · ราคาพื้นฐาน"],
   ["#room-category option[value='family']", "Family room · +60%", "ห้องครอบครัว · +60%"],
   ["#room-category option[value='presidential']", "Presidential room · ×4", "ห้องเพรสซิเดนเชียล · ×4"],
-  ["label:has(#room-view) > span", "Room view", "วิวห้องพัก"],
-  ["#room-view option[value='standard']", "Standard / no special view · included", "วิวมาตรฐาน / ไม่มีวิวพิเศษ · รวมแล้ว"],
-  ["#room-view option[value='landscape']", "Landscape view · +10%", "วิวทิวทัศน์ · +10%"],
-  ["#room-view option[value='mountain']", "Mountain view · +15%", "วิวภูเขา · +15%"],
-  ["#room-view option[value='sea']", "Sea view · +25%", "วิวทะเล · +25%"],
+  ['label[for="room-view"]', "Room view", "วิวห้องพัก"],
   ["label:has(#bed-type) > span", "Bed type · no price change", "ประเภทเตียง · ราคาไม่เปลี่ยน"],
   ["#bed-type option[value='single']", "Single bed", "เตียงเดี่ยว"],
   ["#bed-type option[value='twin']", "Twin beds", "เตียงคู่แยก"],
@@ -532,7 +575,7 @@ function applyPlannerStaticLanguage() {
   plannerPlaceholderCopy.forEach(([selector, english, thai]) => qsa(selector).forEach((element) => {
     element.placeholder = l(english, thai);
   }));
-  qs("[data-close-modal]").setAttribute("aria-label", l("Close planner", "ปิดหน้าวางแผน"));
+  qs("button.modal-close[data-close-modal]").setAttribute("aria-label", l("Close planner", "ปิดหน้าวางแผน"));
 }
 
 function travelerComposition() {
@@ -843,6 +886,7 @@ function syncHotels(preserveSelection = false) {
     const option = document.createElement("option");
     option.value = `${tier}-${index}`;
     option.dataset.rate = String(profile.rates[index] || profile.rates[0]);
+    option.dataset.hotelName = name;
     option.textContent = currentLanguage === "th"
       ? `${name} · ประมาณ ${formatTHB(Number(option.dataset.rate))} / ห้อง / คืน`
       : `${name} · est. ${formatTHB(Number(option.dataset.rate))} / room / night`;
@@ -864,16 +908,39 @@ function syncHotels(preserveSelection = false) {
   qs("#hotel-range-note").textContent = currentLanguage === "th"
     ? `${destinationSelect.value} · ช่วงราคา${localizedTierLabel(tier)} ${profile.range} ต่อห้อง/คืน ตัวอย่างเป็นราคาประมาณการเพื่อวางแผน วันที่จริงจะยืนยันก่อนชำระเงิน`
     : `${destinationSelect.value} · ${pricing.tiers[tier].label} range ${profile.range} per room/night. Examples are researched planning estimates; live dates are confirmed before payment.`;
-  syncHotelFields();
+  syncHotelFields(!preserveSelection);
   syncRoomRequirement();
 }
 
-function syncHotelFields() {
+function syncHotelFields(resetView = false) {
   const hotelBookedSeparately = hotelSelect.value === "own";
   [roomCategorySelect, roomViewSelect, bedTypeSelect, roomCountInput].forEach((input) => {
     input.disabled = hotelBookedSeparately;
   });
-  if (hotelBookedSeparately) qs("#hotel-range-note").textContent = l("Hotel booked separately — no room charge is added to the Twar Mal estimate.", "จองโรงแรมแยกเอง — ไม่เพิ่มค่าห้องในประมาณการของ Twar Mal");
+  const previouslySelected = resetView ? "standard" : roomViewSelect.value;
+  const hotelName = hotelSelect.selectedOptions[0]?.dataset.hotelName;
+  const views = roomViewsFor(hotelName);
+  const selected = views.includes(previouslySelected) ? previouslySelected : "standard";
+  roomViewSelect.replaceChildren(...views.map((view) => {
+    const extra = Math.round((pricing.roomViewMultipliers[view] - 1) * 100);
+    const price = extra ? `+${extra}%` : l("included", "รวมแล้ว");
+    return new Option(`${roomViewLabel(view)} · ${price}`, view, false, view === selected);
+  }));
+  const note = qs("#room-view-note");
+  note.textContent = hotelBookedSeparately
+    ? l("Choose a view directly with your hotel.", "เลือกวิวห้องพักกับโรงแรมโดยตรง")
+    : views.length > 1
+      ? l("View premiums are estimates. Your room category and view are confirmed with the hotel for your dates.", "ส่วนเพิ่มค่าวิวเป็นราคาประมาณการ โรงแรมจะยืนยันประเภทห้องและวิวตามวันที่เข้าพัก")
+      : l("Standard is estimated here. Ask about other views in your special requests.", "ใช้ราคาวิวมาตรฐานในประมาณการนี้ หากต้องการวิวอื่นให้ระบุในคำขอพิเศษ");
+  const source = qs("#room-view-source");
+  source.hidden = views.length === 1;
+  if (source.hidden) source.removeAttribute("href");
+  else source.href = hotelRoomViews[hotelName].source;
+  qs("#hotel-range-note").hidden = hotelBookedSeparately;
+}
+
+function roomViewLabel(view) {
+  return translations[currentLanguage][`rooms.${view}`];
 }
 
 function selectedHotelRate() {
@@ -1104,14 +1171,6 @@ function destinationExperienceType() {
   return "city";
 }
 
-function recommendedView(profileKey) {
-  if (profileKey === "budget") return "standard";
-  if (profileKey === "mid") return destinationExperienceType() === "nature" ? "mountain" : "landscape";
-  if (destinationExperienceType() === "coast") return "sea";
-  if (destinationExperienceType() === "nature") return "mountain";
-  return "landscape";
-}
-
 function activitySuggestion(profileKey) {
   const type = destinationExperienceType();
   const suggestions = {
@@ -1174,7 +1233,6 @@ function buildBudgetCandidates(profileKey) {
   const catalog = hotelCatalog[destinationSelect.value];
   const hotelProfile = hotelProfiles[catalog.profile][profile.tier];
   const roomCategory = "normal";
-  const roomView = recommendedView(profileKey);
   const rooms = Math.max(requiredRoomCount(roomCategory, travelers), Math.round(Number(roomCountInput.value || 1)));
   const planSubtotal = pricing.tiers[profile.tier].perGuestDay * travelers * days;
   const activitySubtotal = pricing.tiers[profile.tier].activityPerGuestDay * travelers * days;
@@ -1184,40 +1242,44 @@ function buildBudgetCandidates(profileKey) {
   const mealChoices = [...new Set([mealRange.minimum, targetMeal, mealRange.maximum].map(roundedHundred))];
   const transportOptions = candidateTransportOptions(profileKey, travelers);
   const candidates = [];
+  const activity = activitySuggestion(profileKey);
 
   catalog[profile.tier].forEach((hotelName, hotelIndex) => {
     const hotelRate = hotelProfile.rates[hotelIndex] || hotelProfile.rates[0];
-    const hotelSubtotal = Math.round(hotelRate * pricing.roomCategoryMultipliers[roomCategory] * pricing.roomViewMultipliers[roomView] * rooms * nights);
-    transportOptions.forEach((transport) => {
-      const transportSubtotal = transport.vehicle ? transport.vehicle.rate * days * transport.count : 0;
-      mealChoices.forEach((mealSubtotal) => {
-        const websiteSubtotal = planSubtotal + hotelSubtotal + transportSubtotal;
-        candidates.push({
-          id: `${profileKey}-${hotelIndex}-${transport.mode}-${transport.vehicle?.brand || "none"}-${transport.vehicle?.model || "none"}-${mealSubtotal}`,
-          profileKey,
-          profile,
-          days,
-          travelers,
-          rooms,
-          hotelIndex,
-          hotelName,
-          hotelOptions: catalog[profile.tier],
-          hotelRate,
-          roomCategory,
-          roomView,
-          planSubtotal,
-          activitySubtotal,
-          hotelSubtotal,
-          transport,
-          transportSubtotal,
-          mealSubtotal,
-          mealRange,
-          websiteSubtotal,
-          suggestedSpend: websiteSubtotal + mealSubtotal,
-          activity: activitySuggestion(profileKey)
+    const views = profileKey === "budget" ? ["standard"] : roomViewsFor(hotelName);
+    for (const roomView of views) {
+      const hotelSubtotal = Math.round(hotelRate * pricing.roomCategoryMultipliers[roomCategory] * pricing.roomViewMultipliers[roomView] * rooms * nights);
+      transportOptions.forEach((transport) => {
+        const transportSubtotal = transport.vehicle ? transport.vehicle.rate * days * transport.count : 0;
+        mealChoices.forEach((mealSubtotal) => {
+          const websiteSubtotal = planSubtotal + hotelSubtotal + transportSubtotal;
+          candidates.push({
+            id: `${profileKey}-${hotelIndex}-${roomView}-${transport.mode}-${transport.vehicle?.brand || "none"}-${transport.vehicle?.model || "none"}-${mealSubtotal}`,
+            profileKey,
+            profile,
+            days,
+            travelers,
+            rooms,
+            hotelIndex,
+            hotelName,
+            hotelOptions: catalog[profile.tier],
+            hotelRate,
+            roomCategory,
+            roomView,
+            planSubtotal,
+            activitySubtotal,
+            hotelSubtotal,
+            transport,
+            transportSubtotal,
+            mealSubtotal,
+            mealRange,
+            websiteSubtotal,
+            suggestedSpend: websiteSubtotal + mealSubtotal,
+            activity
+          });
         });
       });
-    });
+    }
   });
   return candidates;
 }
@@ -1357,7 +1419,6 @@ function refreshBudgetSuggestions() {
     ? `ช่วงงบ ${formatTHB(minimum)}–${formatTHB(maximum)} · ค่าใช้จ่ายทริปที่เหมาะที่สุด ${formatTHB(recommendation.suggestedSpend)} · ชำระผ่านเว็บไซต์ ${formatTHB(recommendation.websiteSubtotal)}`
     : `Your range ${formatTHB(minimum)}–${formatTHB(maximum)} · best-fit trip spend ${formatTHB(recommendation.suggestedSpend)} · website card payment ${formatTHB(recommendation.websiteSubtotal)}`;
 
-  const viewLabels = currentLanguage === "th" ? { standard: "วิวมาตรฐาน", landscape: "วิวทิวทัศน์", mountain: "วิวภูเขา", sea: "วิวทะเล" } : { standard: "standard view", landscape: "landscape view", mountain: "mountain view", sea: "sea view" };
   const packageOptions = representativeMatches.map((candidate) => `${localizedTierLabel(candidate.profile.tier)} ${formatTHB(candidate.planSubtotal)}`);
   qs("#budget-package-title").textContent = representativeMatches.length > 1
     ? currentLanguage === "th" ? `เหมาะ ${representativeMatches.length} ระดับ · ${recommendation.days} วัน` : `${representativeMatches.length} comfort levels fit · ${recommendation.days} days`
@@ -1366,7 +1427,7 @@ function refreshBudgetSuggestions() {
 
   const hotelNames = [...new Set(optionSet.map((candidate) => candidate.hotelName))];
   qs("#budget-hotel-title").textContent = currentLanguage === "th" ? `มีโรงแรม ${hotelNames.length} ตัวเลือก · ${formatTHBRange(optionSet.map((candidate) => candidate.hotelSubtotal))}` : `${hotelNames.length} hotel options fit · ${formatTHBRange(optionSet.map((candidate) => candidate.hotelSubtotal))}`;
-  qs("#budget-hotel-copy").textContent = currentLanguage === "th" ? `${hotelNames.slice(0, 6).join(" · ")}${hotelNames.length > 6 ? ` · และอีก ${hotelNames.length - 6} แห่ง` : ""} ตัวเลือกเหมาะที่สุด: ห้องปกติ ${viewLabels[recommendation.roomView]} ที่ ${recommendation.hotelName}` : `${hotelNames.slice(0, 6).join(" · ")}${hotelNames.length > 6 ? ` · plus ${hotelNames.length - 6} more` : ""}. Best fit: normal room with ${viewLabels[recommendation.roomView]} at ${recommendation.hotelName}.`;
+  qs("#budget-hotel-copy").textContent = currentLanguage === "th" ? `${hotelNames.slice(0, 6).join(" · ")}${hotelNames.length > 6 ? ` · และอีก ${hotelNames.length - 6} แห่ง` : ""} ตัวเลือกเหมาะที่สุด: ห้องปกติ ${roomViewLabel(recommendation.roomView)} ที่ ${recommendation.hotelName}` : `${hotelNames.slice(0, 6).join(" · ")}${hotelNames.length > 6 ? ` · plus ${hotelNames.length - 6} more` : ""}. Best fit: normal room with ${roomViewLabel(recommendation.roomView)} at ${recommendation.hotelName}.`;
 
   const activityTitles = [...new Set(optionSet.map((candidate) => candidate.activity.title))];
   qs("#budget-activity-title").textContent = currentLanguage === "th" ? `${activityTitles.join(" · ")} · รวมงบ ${formatTHB(recommendation.activitySubtotal)}` : `${activityTitles.join(" · ")} · ${formatTHB(recommendation.activitySubtotal)} included allowance`;
@@ -1401,6 +1462,7 @@ function applyBudgetSuggestion() {
   syncHotels();
   hotelSelect.value = `${recommendation.profile.tier}-${recommendation.hotelIndex}`;
   roomCategorySelect.value = recommendation.roomCategory;
+  syncHotelFields();
   roomViewSelect.value = recommendation.roomView;
   roomCountAutomatic = true;
   syncRoomRequirement();
@@ -1560,18 +1622,20 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
       animateEntrance(target, { distance: 12, opacity: 0.78, duration: 460 });
     }
   });
-  qsa(".intro-copy, .section-heading-row, .trip-tool, .final-cta-content")
+  qsa(".intro-copy, .section-heading-row, .trip-tool, .tier-card, .package-card, .final-cta-content")
     .forEach((element) => sectionObserver.observe(element));
 }
 
 const plannerDialog = qs(".planner-modal");
+const bookingConfirmation = qs("#booking-confirmation");
 let planScrollTop = 0;
 let planReviewOpener;
 
-function showPlannerStep(reviewing) {
-  plannerForm.hidden = reviewing;
-  bookingReview.hidden = !reviewing;
-  qsa(".step-indicator span").forEach((step, index) => step.classList.toggle("active", index === Number(reviewing)));
+function showPlannerStep(step) {
+  plannerForm.hidden = step !== 0;
+  bookingReview.hidden = step !== 1;
+  bookingConfirmation.hidden = step !== 2;
+  qsa(".step-indicator span").forEach((indicator, index) => indicator.classList.toggle("active", index === step));
 }
 
 function openPlanner(options = {}) {
@@ -1619,7 +1683,7 @@ function openPlanner(options = {}) {
     showToast(l("Sample route added to Day 1.", "เพิ่มเส้นทางตัวอย่างในวันที่ 1 แล้ว"));
   }
   syncItineraryDays();
-  showPlannerStep(false);
+  showPlannerStep(0);
   calculateEstimate();
   plannerModal.classList.add("open");
   plannerModal.inert = false;
@@ -1629,14 +1693,16 @@ function openPlanner(options = {}) {
   destinationSelect.focus({ preventScroll: true });
 }
 
+function clearPreviewCard() {
+  qsa(".checkout-card input").forEach((input) => {
+    input.value = "";
+    input.setCustomValidity("");
+  });
+}
+
 function closeModal(modal) {
   modal.classList.remove("open");
-  if (modal === plannerModal) {
-    qsa(".checkout-card input").forEach((input) => {
-      input.value = "";
-      input.setCustomValidity("");
-    });
-  }
+  if (modal === plannerModal) clearPreviewCard();
   if (modal === accountModal) qsa('input[type="password"]', accountModal).forEach((input) => { input.value = ""; });
   if (!qsa(".modal-shell.open").length) document.body.classList.remove("modal-open");
   const returnFocus = modal === plannerModal ? plannerReturnFocus : accountReturnFocus;
@@ -1964,6 +2030,9 @@ for (const input of [quickDates.start, quickDates.end]) {
   if (input === roomCategorySelect || input === roomCountInput) syncRoomRequirement(input === roomCategorySelect);
   if (input === vehicleCountInput) syncVehicleRequirement();
   calculateEstimate();
+  if (input === hotelSelect || input === roomViewSelect) {
+    animateEntrance(qs(".estimate-dock-price"), { distance: 4, opacity: .65, duration: 230 });
+  }
 }));
 
 [tripBudgetMinInput, tripBudgetMaxInput, mealBudgetMinInput, mealBudgetMaxInput].forEach((input) => input.addEventListener("input", () => {
@@ -2211,14 +2280,14 @@ plannerForm.addEventListener("submit", (event) => {
     planScrollTop = plannerDialog.scrollTop;
     planReviewOpener = event.submitter || document.activeElement;
   }
-  showPlannerStep(true);
+  showPlannerStep(1);
   plannerDialog.scrollTop = 0;
   qs("#review-title").focus({ preventScroll: true });
   animateEntrance(bookingReview);
 });
 
 qs(".back-to-plan").addEventListener("click", () => {
-  showPlannerStep(false);
+  showPlannerStep(0);
   plannerDialog.scrollTop = planScrollTop;
   (planReviewOpener || qs("#review-trip-button")).focus({ preventScroll: true });
   animateEntrance(plannerForm);
@@ -2276,8 +2345,13 @@ function validatePreviewCard() {
 
 qs("#demo-payment").addEventListener("click", () => {
   if (!validatePreviewCard()) return;
-  closeModal(plannerModal);
-  showToast(l("Test booking completed — nothing was submitted and no card was charged.", "เสร็จสิ้นการจองทดสอบ — ไม่มีการส่งข้อมูลหรือเรียกเก็บเงิน"));
+  clearPreviewCard();
+  qs("#toast").classList.remove("show");
+  qs("#confirmation-destination").textContent = destinationSelect.value;
+  qs("#confirmation-dates").textContent = formatTripDateRange(plannerDates.start.value, plannerDates.end.value);
+  showPlannerStep(2);
+  plannerDialog.scrollTop = 0;
+  qs("#booking-confirmation-title").focus({ preventScroll: true });
 });
 
 qs("#fill-test-card").addEventListener("click", () => {

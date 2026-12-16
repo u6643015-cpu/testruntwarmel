@@ -85,6 +85,8 @@ img { display: block; max-width: 100%; }
 .hero-sculpture { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--hero-tilt-x, 0deg)) rotateY(var(--hero-tilt-y, 0deg)); transition: transform 440ms var(--motion-ease); }
 .hero-orbit { position: absolute; inset: 5% -7% 6%; border: 1px solid rgba(227,189,120,.38); border-radius: 50%; transform: translateZ(-48px) rotate(-31deg) scaleX(.88); }
 .hero-orbit::after { content: ""; position: absolute; inset: -13px; border: 1px solid rgba(227,189,120,.17); border-radius: inherit; }
+.hero-glint { position: absolute; top: 14%; left: 16%; z-index: 2; width: 6px; aspect-ratio: 1; border-radius: 50%; background: #ffe1a5; box-shadow: 0 0 13px 3px #c99243; transform: translateZ(45px); }
+.hero-arch-window::before { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(116deg, transparent 39%, rgba(255,230,181,.24) 49%, transparent 59%); opacity: 0; }
 .hero-arch { position: absolute; z-index: 1; inset: 0 8%; display: grid; padding: 7px; border: 1px solid #d5b477; border-radius: 48% 48% 12px 12px / 36% 36% 12px 12px; background: linear-gradient(140deg, #d8bc82 0%, #8e662e 29%, #e9cf96 50%, #82612e 82%); box-shadow: 0 20px 50px rgba(0,0,0,.38), 7px 7px 0 #75562b; transform: translateZ(22px); }
 .hero-arch-window { position: relative; isolation: isolate; min-width: 0; min-height: 0; overflow: hidden; border-radius: inherit; background: #163b30; }
 .hero-arch-window img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; }
@@ -108,7 +110,18 @@ img { display: block; max-width: 100%; }
 @keyframes compass-entrance {
   from { opacity: .2; transform: translateZ(32px) translateY(10px) rotate(-22deg); }
 }
+@keyframes arch-light {
+  0% { opacity: 0; transform: translateX(-100%); }
+  30%, 65% { opacity: .85; }
+  100% { opacity: 0; transform: translateX(100%); }
+}
+@keyframes compass-glint {
+  0% { opacity: 0; scale: .65; }
+  50% { opacity: 1; scale: 1.25; }
+}
 @media (prefers-reduced-motion: no-preference) {
+  .hero-arch-window::before { animation: arch-light 1700ms 420ms var(--motion-ease) both; }
+  .hero-glint { animation: compass-glint 1350ms 425ms ease-out backwards; }
   .hero-content > * { animation: hero-entrance 580ms var(--motion-ease) backwards; }
   .hero-content > h1 { animation-delay: 55ms; }
   .hero-content > p { animation-delay: 105ms; }
@@ -163,9 +176,10 @@ img { display: block; max-width: 100%; }
 .destination-grid.is-filtered .destination-card { grid-area: auto; }
 .destination-card { position: relative; isolation: isolate; min-width: 0; overflow: hidden; border: 1px solid rgba(227,189,120,.54); border-radius: .55rem; background: #21453b; cursor: pointer; }
 .destination-card-large { grid-column: 1; grid-row: 1 / 3; }
-.destination-card::after { content: ""; position: absolute; z-index: 1; inset: 7px; pointer-events: none; border: 1px solid rgba(253,235,187,.28); border-radius: .28rem; }
+.destination-card::after { transition: border-color var(--motion-panel), inset var(--motion-panel) var(--motion-ease); content: ""; position: absolute; z-index: 1; inset: 7px; pointer-events: none; border: 1px solid rgba(253,235,187,.28); border-radius: .28rem; }
 .destination-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
 .destination-card:is(:hover, :focus-within) img { transform: scale(1.055); }
+.destination-card:is(:hover, :focus-within)::after { inset: 10px; border-color: rgba(253,235,187,.64); }
 .destination-card[data-destination="Krabi"] img { object-position: 50% 62%; }
 .destination-card[data-destination="Chiang Mai"] img { object-position: 72% center; }
 .card-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(2,23,20,.95), rgba(2,23,20,.5) 27%, transparent 67%); }
@@ -330,7 +344,7 @@ footer { color: rgba(255,255,255,.7); background: #052b26; }
 .step-indicator i { width: 48px; height: 1px; background: var(--line); }
 .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .field { display: flex; flex-direction: column; gap: 8px; }
-.field > span { color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.field > span, .room-view-field > label { color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 11px 13px; border: 1px solid rgba(11,74,64,.2); outline: 0; color: var(--ink); background: white; border-radius: 0; }
 .field textarea { resize: vertical; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(191,139,62,.11); }
@@ -436,6 +450,47 @@ footer { color: rgba(255,255,255,.7); background: #052b26; }
 .estimate-bar small { display: block; color: var(--muted); font-size: .8125rem; }
 .estimate-bar .estimate-status { margin-top: .4rem; color: var(--brass-ink); }
 .estimate-disclaimer { margin: .6rem 0 0; color: var(--muted); font-size: .75rem; }
+.room-view-field a { align-self: start; color: var(--pine); font-size: .75rem; font-weight: 650; text-decoration: underline; text-underline-offset: .17em; }
+
+.booking-confirmation { position: relative; isolation: isolate; display: grid; justify-items: center; overflow: hidden; padding: clamp(1.75rem, 4.5vw, 4rem) clamp(1rem, 4vw, 3rem); border: 1px solid var(--brass-line); border-radius: .65rem; color: #fff8e9; background: radial-gradient(ellipse at 50% 0%, #246154 0%, #0d4238 47%, #092e28 90%); text-align: center; }
+.booking-confirmation::before { content: ""; position: absolute; z-index: -1; inset: .65rem; pointer-events: none; border: 1px solid rgba(227,189,120,.28); border-radius: .35rem; }
+.confirmation-art { position: relative; display: grid; place-items: center; width: 156px; height: 122px; color: #f4d18e; }
+.confirmation-orbit { position: absolute; inset: 14px 5px; border: 1px solid rgba(244,209,142,.4); border-radius: 50%; transform: rotate(-28deg); }
+.confirmation-orbit::after { content: ""; position: absolute; inset: -7px; border: 1px solid rgba(244,209,142,.2); border-radius: inherit; }
+.confirmation-stamp { position: relative; display: grid; place-items: center; width: 74px; aspect-ratio: 1; border: 1px solid #e6be77; border-radius: 50%; background: #153d33; box-shadow: 0 0 34px rgba(235,190,110,.26), inset 0 0 0 5px #204f40; }
+.confirmation-check { width: 28px; height: 15px; margin-top: -5px; border-bottom: 2px solid currentColor; border-left: 2px solid currentColor; transform: rotate(-45deg); }
+.confirmation-spark { position: absolute; font-size: 1.05rem; }
+.confirmation-spark:nth-of-type(3) { top: 18px; right: 19px; }
+.confirmation-spark:nth-of-type(4) { bottom: 9px; left: 24px; font-size: .8rem; }
+.confirmation-spark:nth-of-type(5) { top: 14px; left: 20px; font-size: .62rem; }
+.booking-confirmation h3 { margin: .45rem 0 .55rem; font: 400 clamp(1.9rem, 4vw, 3.4rem)/1.04 var(--serif); }
+.booking-confirmation p { margin: .12rem 0; overflow-wrap: anywhere; }
+#confirmation-destination { font-weight: 650; }
+#confirmation-dates { color: #e9d7a9; font-size: .875rem; }
+.booking-confirmation .confirmation-note { max-width: 36ch; margin: .9rem 0 1.35rem; color: #d5e3d9; font-size: .875rem; }
+.confirmation-done { border-radius: .35rem; }
+@keyframes confirmation-arrive {
+  from { opacity: .5; translate: 0 10px; }
+}
+@keyframes confirmation-orbit {
+  from { opacity: 0; transform: rotate(-58deg) scale(.82); }
+}
+@keyframes confirmation-stamp {
+  from { opacity: .15; scale: .76; }
+}
+@keyframes confirmation-check {
+  from { clip-path: inset(0 100% 0 0); }
+}
+@keyframes confirmation-spark {
+  from { opacity: 0; scale: .45; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .booking-confirmation:not([hidden]) { animation: confirmation-arrive 460ms var(--motion-ease) backwards; }
+  .booking-confirmation:not([hidden]) .confirmation-orbit { animation: confirmation-orbit 950ms var(--motion-ease) backwards; }
+  .booking-confirmation:not([hidden]) .confirmation-stamp { animation: confirmation-stamp 520ms 100ms var(--motion-ease) backwards; }
+  .booking-confirmation:not([hidden]) .confirmation-check { animation: confirmation-check 400ms 320ms var(--motion-ease) backwards; }
+  .booking-confirmation:not([hidden]) .confirmation-spark { animation: confirmation-spark 490ms 420ms var(--motion-ease) backwards; }
+}
 .booking-review { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .booking-review[hidden] { display: none; }
 .review-card, .checkout-card { padding: 30px; background: white; border: 1px solid var(--line); }
