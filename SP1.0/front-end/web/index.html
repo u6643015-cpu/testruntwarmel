@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Twar Mal creates flexible luxury journeys across Thailand with curated stays, dining, local transportation, and self-drive rentals." />
+    <meta name="theme-color" content="#0d4d43" />
+    <link rel="icon" href="assets/twar-mal-logo.jpeg" type="image/jpeg" />
+    <title>Twar Mal | Thailand, tailored to you</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="Twar Mal home">
+          <img src="assets/twar-mal-logo.jpeg" alt="Twar Mal Travel &amp; Tour" />
+          <span class="brand-copy"><strong>Twar Mal</strong><small>TRAVEL &amp; TOUR</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span><span class="sr-only">Open navigation</span>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="#destinations" data-i18n="nav.destinations">Destinations</a>
+          <a href="#journeys" data-i18n="nav.packages">Journeys</a>
+          <a href="#rentals" data-i18n="nav.rentals">Transport</a>
+          <a href="#about" data-i18n="nav.why">Why us</a>
+          <div class="mobile-nav-actions">
+            <button class="lang-toggle" type="button" aria-label="Switch language"><span class="active">EN</span><span>ไทย</span></button>
+            <button class="text-button account-trigger" type="button" data-i18n="nav.signin">Sign in</button>
+            <button class="button button-small open-planner" type="button" data-i18n="nav.plan">Plan my trip</button>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <button class="lang-toggle" type="button" aria-label="Switch language"><span class="active">EN</span><span>ไทย</span></button>
+          <button class="text-button account-trigger" type="button" data-i18n="nav.signin">Sign in</button>
+          <button class="button button-small open-planner" type="button" data-i18n="nav.plan">Plan my trip</button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-heading">
+        <div class="hero-grain" aria-hidden="true"></div>
+        <div class="hero-layout shell">
+          <div class="hero-content">
+            <div class="eyebrow light" data-i18n="hero.eyebrow">PRIVATE JOURNEYS · BEAUTIFULLY ARRANGED</div>
+            <h1 id="hero-heading" data-i18n="hero.title">Thailand,<br /><em>tailored to you.</em></h1>
+            <p data-i18n="hero.copy">Plan your hotel, activities, and local rides in Thailand. Choose your dates and see an estimate for your group.</p>
+            <div class="hero-cta-row">
+              <button class="button button-gold open-planner" type="button" data-i18n="hero.cta">Plan my trip</button>
+              <a class="play-link" href="#travel-style"><span aria-hidden="true">↘</span><span data-i18n="hero.explore">Explore travel styles</span></a>
+            </div>
+          </div>
+          <figure class="hero-gallery">
+            <div class="hero-stage" aria-hidden="true">
+              <div class="hero-sculpture">
+                <span class="hero-orbit"></span>
+                <div class="hero-arch">
+                  <div class="hero-arch-window">
+                    <img src="assets/krabi-diorama.jpg" width="1000" height="1249" alt="" fetchpriority="high" draggable="false" />
+                  </div>
+                </div>
+                <span class="hero-compass">✦</span>
+              </div>
+            </div>
+            <figcaption class="hero-caption">
+              <p><strong data-i18n="hero.art.place">Krabi</strong><span data-i18n="hero.art.region">Andaman Coast</span></p>
+              <button class="hero-art-action" type="button" data-hero-destination="Krabi">
+                <span data-i18n="hero.art.action">Plan a trip to Krabi</span><span aria-hidden="true">↗</span>
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+
+        <form class="trip-finder" id="trip-finder">
+          <label>
+            <span data-i18n="finder.where">Where would you like to go?</span>
+            <select id="quick-destination" name="destination">
+              <option value="Bangkok">Bangkok</option>
+              <option value="Chiang Mai">Chiang Mai</option>
+              <option value="Phuket">Phuket</option>
+              <option value="Krabi">Krabi</option>
+              <option value="Koh Samui">Koh Samui</option>
+              <option value="Khao Yai">Khao Yai</option>
+            </select>
+          </label>
+          <label class="finder-date"><span data-i18n="dates.start">Start date</span><input id="quick-start-date" type="date" required aria-describedby="quick-date-status" /></label>
+          <label class="finder-date"><span data-i18n="dates.end">End date</span><input id="quick-end-date" type="date" required aria-describedby="quick-date-status" /></label>
+          <label class="finder-style"><span data-i18n="finder.style">Travel style</span><select id="quick-style" name="style">
+            <option value="Slow &amp; serene" data-i18n="style.slow.title">Slow &amp; serene</option>
+            <option value="Social &amp; vibrant" data-i18n="style.social.title">Social &amp; vibrant</option>
+            <option value="Family explorer" data-i18n="style.family.title">Family explorer</option>
+            <option value="Island reset" data-i18n="style.island.title">Island reset</option>
+          </select></label>
+          <button class="button finder-submit" type="submit" data-i18n="finder.build">Build this trip</button>
+          <p id="quick-date-status" class="trip-date-status" role="status"></p>
+        </form>
+      </section>
+
+      <section class="intro shell" id="about" aria-labelledby="about-title">
+        <div class="intro-art">
+          <img src="assets/temple-garden.jpg" alt="Morning tea on a shaded terrace overlooking a Lanna temple garden" width="1050" height="700" loading="lazy" decoding="async" />
+        </div>
+        <div class="intro-copy">
+          <div class="eyebrow" data-i18n="intro.eyebrow">YOUR THAILAND, YOUR RHYTHM</div>
+          <h2 id="about-title" data-i18n="intro.title">Thailand at<br />your own pace.</h2>
+          <p data-i18n="intro.copy">We begin when you arrive. Choose the places, pace, hotel, restaurants, and how you move—we arrange the details around you.</p>
+          <div class="benefits" id="how-it-works">
+            <details name="trip-benefits" open>
+              <summary data-i18n="benefit.one.title">Made around you</summary>
+              <p data-i18n="benefit.one.copy">Adjust your days, destinations, dining, and stays before you confirm.</p>
+            </details>
+            <details name="trip-benefits">
+              <summary data-i18n="benefit.two.title">One seamless arrival</summary>
+              <p data-i18n="benefit.two.copy">From airport welcome to every local transfer, your route is handled.</p>
+            </details>
+            <details name="trip-benefits">
+              <summary data-i18n="benefit.three.title">Travel your way</summary>
+              <p data-i18n="benefit.three.copy">Choose a private driver or take the wheel with a car or motorcycle.</p>
+            </details>
+            <details name="trip-benefits">
+              <summary data-i18n="benefit.four.title">Book with confidence</summary>
+              <p data-i18n="benefit.four.copy">Free cancellation, less only any hotel fee that cannot be refunded.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="destinations" id="destinations">
+        <div class="shell section-heading-row">
+          <div>
+            <div class="eyebrow" data-i18n="dest.eyebrow">23 PLACES TO BEGIN</div>
+            <h2 data-i18n="dest.title">Find your kind of Thailand.</h2>
+          </div>
+          <div class="filter-tabs" role="group" aria-label="Filter destinations">
+            <button class="active" type="button" data-filter="all" data-i18n="dest.all">All</button>
+            <button type="button" data-filter="city" data-i18n="dest.city">Cities</button>
+            <button type="button" data-filter="nature" data-i18n="dest.nature">Nature</button>
+            <button type="button" data-filter="island" data-i18n="dest.island">Islands</button>
+          </div>
+        </div>
+
+        <div class="destination-grid shell">
+          <article class="destination-card destination-card-large" data-category="city" data-destination="Bangkok">
+            <img src="https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&amp;fit=crop&amp;w=1100&amp;q=80" alt="Ornate Thai temple at sunset" loading="lazy" />
+            <div class="card-shade"></div>
+            <div class="destination-content"><span>City · Culture · Dining</span><h3>Bangkok</h3><button type="button" aria-label="Plan a trip to Bangkok">↗</button></div>
+          </article>
+          <article class="destination-card" data-category="nature city" data-destination="Chiang Mai">
+            <img src="assets/lanna-at-dusk.jpg" alt="Illustration of a Lanna pavilion above misty mountains" loading="lazy" />
+            <div class="card-shade"></div>
+            <div class="destination-content"><span>Mountains · Temples</span><h3>Chiang Mai</h3><button type="button" aria-label="Plan a trip to Chiang Mai">↗</button></div>
+          </article>
+          <article class="destination-card" data-category="island" data-destination="Phuket">
+            <img src="https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Tropical Thai island and turquoise sea" loading="lazy" />
+            <div class="card-shade"></div>
+            <div class="destination-content"><span>Sea · Sunset · Escape</span><h3>Phuket</h3><button type="button" aria-label="Plan a trip to Phuket">↗</button></div>
+          </article>
+          <article class="destination-card" data-category="island nature" data-destination="Krabi">
+            <img src="assets/krabi-diorama.jpg" alt="Illustration of a long-tail boat among Krabi’s limestone cliffs" loading="lazy" />
+            <div class="card-shade"></div>
+            <div class="destination-content"><span>Islands · Adventure</span><h3>Krabi</h3><button type="button" aria-label="Plan a trip to Krabi">↗</button></div>
+          </article>
+          <article class="destination-card" data-category="nature" data-destination="Khao Yai">
+            <img src="assets/forest-waterfall.jpg" alt="Illustration of a family watching a waterfall from a rainforest overlook" loading="lazy" decoding="async" />
+            <div class="card-shade"></div>
+            <div class="destination-content"><span>Forest · Slow living</span><h3>Khao Yai</h3><button type="button" aria-label="Plan a trip to Khao Yai">↗</button></div>
+          </article>
+        </div>
+
+        <div class="all-destinations shell">
+          <button class="all-destinations-toggle" type="button" aria-expanded="false" aria-controls="destination-directory"><span data-i18n="dest.viewall">View all destinations</span><span class="disclosure-icon" aria-hidden="true"></span></button>
+          <div class="destination-directory" id="destination-directory" hidden>
+            <label class="field directory-search"><span data-i18n="dest.search">Search all 23 destinations</span><input type="search" id="destination-search" aria-controls="destination-list" /></label>
+            <p class="directory-status" id="destination-search-status" role="status"></p>
+            <div class="destination-list" id="destination-list">
+              <button type="button">Chiang Mai</button><button type="button">Chiang Rai</button><button type="button">Pattaya</button><button type="button">Phuket</button><button type="button">Bangkok</button><button type="button">Krabi</button><button type="button">Rayong</button><button type="button">Hua Hin</button><button type="button">Cha-am</button><button type="button">Kanchanaburi</button><button type="button">Koh Samui</button><button type="button">Nakhon Nayok</button><button type="button">Khao Kho</button><button type="button">Khao Yai</button><button type="button">Koh Phi Phi</button><button type="button">Koh Tao</button><button type="button">Koh Phangan</button><button type="button">Koh Lipe</button><button type="button">Koh Chang</button><button type="button">Koh Samet</button><button type="button">Ayutthaya</button><button type="button">Sukhothai</button><button type="button">Koh Larn</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="journeys shell" id="journeys">
+        <div class="section-heading-row">
+          <div>
+            <div class="eyebrow" data-i18n="journeys.eyebrow">SIGNATURE STARTING POINTS</div>
+            <h2 data-i18n="journeys.title">Stay for a day.<br />Remember it for years.</h2>
+          </div>
+          <p data-i18n="journeys.copy">Every journey is editable. Swap a place, extend a stay, choose a different table—nothing is fixed until you confirm.</p>
+        </div>
+
+        <div class="tier-grid" aria-label="Journey price levels">
+          <button class="tier-card" type="button" data-tier="budget">
+            <h3>Budget Friendly</h3>
+            <p>Comfortable essentials, flexible planning, and more freedom to explore.</p>
+            <strong>From ฿900 <small>/ guest / day</small></strong>
+            <ul><li>Chiang Mai hotels ฿700–฿1,200 / room</li><li>Meals planned, then paid at the restaurant</li></ul>
+            <span class="tier-action">Plan budget friendly <b>→</b></span>
+          </button>
+          <button class="tier-card featured" type="button" data-tier="mid">
+            <h3>Mid-range</h3>
+            <p>Boutique stays, fuller days, and extra choice without overspending.</p>
+            <strong>From ฿1,450 <small>/ guest / day</small></strong>
+            <ul><li>Chiang Mai hotels ฿1,300–฿2,500 / room</li><li>Restaurant planning at no added meal cost</li></ul>
+            <span class="tier-action">Plan mid-range <b>→</b></span>
+          </button>
+          <button class="tier-card" type="button" data-tier="premium">
+            <h3>Premium</h3>
+            <p>Refined hotels, signature experiences, and elevated restaurant planning.</p>
+            <strong>From ฿2,650 <small>/ guest / day</small></strong>
+            <ul><li>Chiang Mai hotels from ฿2,500 / room</li><li>High-end tables planned, paid directly</li></ul>
+            <span class="tier-action">Plan premium <b>→</b></span>
+          </button>
+        </div>
+
+        <div class="package-grid">
+          <article class="package-card" data-duration="1">
+            <div class="package-image day-one" aria-hidden="true"></div>
+            <div class="package-body"><div><p class="package-duration">1 day</p><h3>The Perfect Day</h3><p>One city, beautifully paced—from morning welcome to your final dinner.</p></div><div class="package-meta"><span>Plan from <strong>฿900</strong> / guest + hotel</span><button type="button" aria-label="Choose The Perfect Day">Choose <span aria-hidden="true">→</span></button></div></div>
+          </article>
+          <article class="package-card" data-duration="3">
+            <div class="package-image day-three" aria-hidden="true"></div>
+            <div class="package-body"><div><p class="package-duration">3 days</p><h3>The Signature Escape</h3><p>A richer city story with a comfortable stay, flexible rides, and meal planning.</p></div><div class="package-meta"><span>Plan from <strong>฿2,700</strong> / guest + hotel</span><button type="button" aria-label="Choose The Signature Escape">Choose <span aria-hidden="true">→</span></button></div></div>
+          </article>
+          <article class="package-card" data-duration="7">
+            <div class="package-image day-seven" aria-hidden="true"></div>
+            <div class="package-body"><div><p class="package-duration">7 days</p><h3>The Grand Week</h3><p>Pair culture, nature, and coast in one relaxed, seamless week.</p></div><div class="package-meta"><span>Plan from <strong>฿6,300</strong> / guest + hotel</span><button type="button" aria-label="Choose The Grand Week">Choose <span aria-hidden="true">→</span></button></div></div>
+          </article>
+          <article class="package-card" data-duration="14">
+            <div class="package-image day-fourteen" aria-hidden="true"></div>
+            <div class="package-body"><div><p class="package-duration">14 days</p><h3>Thailand, Unhurried</h3><p>A two-week immersion with room for hidden places and slow mornings.</p></div><div class="package-meta"><span>Plan from <strong>฿12,600</strong> / guest + hotel</span><button type="button" aria-label="Choose Thailand, Unhurried">Choose <span aria-hidden="true">→</span></button></div></div>
+          </article>
+        </div>
+        <p class="pricing-note">Plan prices exclude hotels, optional transportation, and every restaurant bill. Hotel estimates are added after you choose a destination, property, room category, view, and room quantity. Bed choice does not change the price.</p>
+      </section>
+
+      <div class="trip-tools">
+        <div class="shell trip-tools-grid">
+          <section class="trip-tool trip-tool-style" id="travel-style" aria-labelledby="travel-style-heading">
+            <div class="style-art" data-style-art="social" aria-hidden="true">
+              <img data-art="slow" src="assets/temple-garden.jpg" width="1050" height="700" loading="lazy" decoding="async" alt="" />
+              <img data-art="social" src="assets/bangkok-after-dark.jpg" width="1050" height="700" loading="lazy" decoding="async" alt="" />
+              <img data-art="family" src="assets/forest-waterfall.jpg" width="1050" height="700" loading="lazy" decoding="async" alt="" />
+              <img data-art="island" src="assets/krabi-diorama.jpg" width="1000" height="1249" loading="lazy" decoding="async" alt="" />
+            </div>
+            <div class="trip-tool-content">
+              <header>
+                <h2 id="travel-style-heading" data-i18n="style.title">Find your travel style</h2>
+                <p data-i18n="style.intro">Choose a destination and style to explore a sample route.</p>
+              </header>
+              <label class="field"><span data-i18n="rental.destination">Destination</span><select id="style-destination"></select></label>
+              <fieldset class="trip-tool-options style-choices">
+                <legend class="sr-only" data-i18n="finder.style">Travel style</legend>
+                <label><input class="sr-only" type="radio" name="style-preview" value="Slow &amp; serene" data-sample="slow" /><span data-i18n="style.slow.title">Slow &amp; serene</span></label>
+                <label><input class="sr-only" type="radio" name="style-preview" value="Social &amp; vibrant" data-sample="social" checked /><span data-i18n="style.social.title">Social &amp; vibrant</span></label>
+                <label><input class="sr-only" type="radio" name="style-preview" value="Family explorer" data-sample="family" /><span data-i18n="style.family.title">Family explorer</span></label>
+                <label><input class="sr-only" type="radio" name="style-preview" value="Island reset" data-sample="island" /><span data-i18n="style.island.title">Island reset</span></label>
+              </fieldset>
+              <p id="sample-stop-count" class="sample-stop-count" role="status"></p>
+              <div id="sample-day" class="sample-day"></div>
+              <details class="sample-extras">
+                <summary data-i18n="style.extras">Add optional stops</summary>
+                <div id="sample-extra-stops"></div>
+              </details>
+              <p class="sample-note" data-i18n="style.routeNote">Suggested stops are flexible. Allow time for transfers and check opening hours before traveling.</p>
+              <button class="button trip-tool-action" id="use-style" type="button" data-i18n="style.cta">Use this route in the planner</button>
+            </div>
+          </section>
+          <section class="trip-tool trip-tool-rental" id="rentals" aria-labelledby="rental-heading">
+            <div class="rental-art">
+              <img src="assets/northern-road.jpg" alt="A quiet road curving through tea terraces in northern Thailand" width="1050" height="700" loading="lazy" decoding="async" />
+            </div>
+            <div class="trip-tool-content">
+              <header>
+                <h2 id="rental-heading" data-i18n="rental.title">Compare local transport</h2>
+                <p data-i18n="rental.copy">Choose a destination to compare local models, estimated daily rates, and passenger capacity.</p>
+              </header>
+              <label class="field"><span data-i18n="rental.destination">Destination</span><select id="ride-destination"></select></label>
+              <fieldset class="trip-tool-options ride-choices">
+                <legend class="sr-only" data-i18n="rental.mode">Transport option</legend>
+                <label><input class="sr-only" name="ride-mode" type="radio" value="moto" /><span><strong data-i18n="rental.moto">Motorcycle</strong><small data-ride-rate="moto"></small></span></label>
+                <label><input class="sr-only" name="ride-mode" type="radio" value="car" checked /><span><strong data-i18n="rental.car">Self-drive car</strong><small data-ride-rate="car"></small></span></label>
+                <label><input class="sr-only" name="ride-mode" type="radio" value="driver" /><span><strong data-i18n="rental.driver">Car with driver</strong><small data-ride-rate="driver"></small></span></label>
+              </fieldset>
+              <p id="ride-restriction" class="ride-restriction" role="status" hidden></p>
+              <label class="field"><span data-i18n="rental.vehicle">Vehicle model</span><select id="ride-model"></select></label>
+              <div class="ride-result" aria-live="polite" aria-atomic="true">
+                <div><small data-i18n="rental.estimate">Estimated daily rate</small><strong id="ride-price"></strong></div>
+                <span id="ride-capacity"></span>
+              </div>
+              <p class="ride-estimate-note" data-i18n="rental.note">Rates and models are planning examples. Availability and the final price are confirmed for your dates.</p>
+              <button class="button trip-tool-action" id="use-transport" type="button" data-i18n="rental.cta">Use in trip planner</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="promise shell" id="cancellation">
+        <div>
+          <div class="eyebrow" data-i18n="promise.eyebrow">A CLEAR CANCELLATION PROMISE</div>
+          <h2 data-i18n="promise.title">Plans can change.<br />Peace of mind shouldn’t.</h2>
+        </div>
+        <div>
+          <p data-i18n="promise.copy">Cancel without a Twar Mal cancellation fee and receive a full refund. If your chosen hotel has a non-refundable policy, only that hotel charge is deducted.</p>
+          <small data-i18n="promise.note">Your exact hotel conditions are shown before card payment.</small>
+        </div>
+      </section>
+
+      <section class="legal-center" id="policies" aria-labelledby="policies-title">
+        <div class="shell">
+          <div class="legal-heading">
+            <div><div class="eyebrow" data-i18n="legal.eyebrow">CLEAR BEFORE YOU CONFIRM</div><h2 id="policies-title" data-i18n="legal.title">Travel terms,<br /><em>in plain language.</em></h2></div>
+            <p data-i18n="legal.intro">These prototype policies explain what the website estimates, what Twar Mal arranges, and what must be confirmed before a real payment.</p>
+          </div>
+          <div class="legal-grid">
+            <details open><summary data-i18n="legal.pricing.title">Pricing &amp; confirmation</summary><div data-i18n="legal.pricing.copy">All amounts are planning estimates in THB. A booking exists only after availability, taxes, activity tickets, hotel conditions, vehicle terms, and the final written quotation are confirmed. Restaurant and delivery bills are paid directly and are never part of the website payment.</div></details>
+            <details><summary data-i18n="legal.cancel.title">Cancellation &amp; refunds</summary><div data-i18n="legal.cancel.copy">Twar Mal does not add a cancellation fee. Refundable amounts return to the original payment method. If a selected hotel, activity, or supplier is non-refundable, only that confirmed non-refundable amount is deducted. Processing time depends on the future payment provider and card issuer.</div></details>
+            <details><summary data-i18n="legal.rental.title">Vehicle rental terms</summary><div data-i18n="legal.rental.copy">Drivers must meet the confirmed age, licence, identity, deposit, and insurance requirements. Fuel, tolls, parking, ferries, overtime, traffic fines, damage, and late return charges are confirmed before payment. Koh Larn permits motorcycle rental only through this planner.</div></details>
+            <details><summary data-i18n="legal.privacy.title">Privacy &amp; prototype data</summary><div data-i18n="legal.privacy.copy">This version is a frontend demonstration. Planner details stay in the current browser session and test account names may be stored on this device. Do not enter real passwords or card details. A production privacy notice and secure data controls are required before collecting customer information.</div></details>
+            <details><summary data-i18n="legal.scope.title">Service scope</summary><div data-i18n="legal.scope.copy">Twar Mal arranges the local itinerary, selected activity allowance, hotel, and local transportation after arrival. Flights and intercity bus or train tickets are not sold here. Travelers remain responsible for passports, visas, travel insurance, personal expenses, and following local laws.</div></details>
+          </div>
+          <p class="legal-draft" data-i18n="legal.draft">Policy draft for demonstration and academic review · professional legal review is required before commercial launch.</p>
+        </div>
+      </section>
+
+      <section class="final-cta">
+        <div class="final-cta-image" aria-hidden="true"><img src="assets/lanna-at-dusk.jpg" alt="" width="1440" height="960" loading="lazy" /></div>
+        <div class="final-cta-content shell">
+          <div class="eyebrow light" data-i18n="final.eyebrow">YOUR JOURNEY STARTS HERE</div>
+          <h2 data-i18n="final.title">Where will Thailand<br /><em>take you?</em></h2>
+          <button class="button button-gold open-planner" type="button" data-i18n="final.cta">Start planning</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-main shell">
+        <div class="footer-brand">
+          <div class="brand brand-inverse"><img src="assets/twar-mal-logo.jpeg" alt="" /><span class="brand-copy"><strong>Twar Mal</strong><small>TRAVEL &amp; TOUR</small></span></div>
+          <p>Private journeys across Thailand, shaped around you.</p>
+        </div>
+        <div><h3>Explore</h3><a href="#destinations">Destinations</a><a href="#journeys">Journeys</a><a href="#rentals" data-i18n="nav.rentals">Transport</a></div>
+        <div><h3>Support</h3><a href="#about">How it works</a><a href="#cancellation">Cancellation promise</a><a href="#policies">Terms &amp; privacy</a><button class="account-trigger footer-button" type="button">Account</button></div>
+        <div class="footer-action"><h3>Ready when you are.</h3><button class="button button-outline open-planner" type="button">Plan my trip</button></div>
+      </div>
+      <div class="footer-bottom shell"><span>© 2026 Twar Mal Travel &amp; Tour</span><span>Thailand · Prices in THB</span><span>Website preview</span></div>
+    </footer>
+
+    <div class="modal-shell" id="planner-modal" aria-hidden="true" inert>
+      <div class="modal-backdrop" data-close-modal></div>
+      <section class="planner-modal" role="dialog" aria-modal="true" aria-labelledby="planner-title">
+        <button class="modal-close" type="button" data-close-modal aria-label="Close planner">×</button>
+        <div class="planner-heading">
+          <h2 id="planner-title">Plan your trip</h2>
+          <div class="step-indicator" aria-hidden="true"><span class="active">1</span><i></i><span>2</span></div>
+        </div>
+        <form id="planner-form">
+          <div class="estimate-dock">
+            <div class="estimate-dock-price"><span id="estimate-label">Website estimate · meals excluded</span><strong id="estimate-total">฿8,200</strong></div>
+            <button class="button" id="review-trip-button" type="submit" aria-describedby="estimate-budget-alert">Review estimate <span aria-hidden="true">→</span></button>
+            <p class="estimate-budget-alert" id="estimate-budget-alert" aria-live="polite"></p>
+          </div>
+          <div class="form-grid">
+            <label class="field field-wide"><span>Destination</span><select id="planner-destination" required></select></label>
+            <fieldset class="planner-dates field-wide">
+              <legend data-i18n="dates.title">Trip dates</legend>
+              <label class="field"><span data-i18n="dates.start">Start date</span><input id="start-date" type="date" required aria-describedby="planner-date-status" /></label>
+              <label class="field"><span data-i18n="dates.end">End date</span><input id="end-date" type="date" required aria-describedby="planner-date-status" /></label>
+              <p id="planner-date-status" class="trip-date-status" role="status"></p>
+            </fieldset>
+            <label class="field field-wide"><span>Travel style</span><select id="planner-style" aria-controls="planner-itinerary"><option value="Slow &amp; serene">Slow &amp; serene</option><option value="Social &amp; vibrant" selected>Social &amp; vibrant</option><option value="Family explorer">Family explorer</option><option value="Island reset">Island reset</option></select></label>
+            <details class="planner-options field-wide" id="planner-itinerary">
+              <summary data-i18n="planner.itinerary">Preview or edit the itinerary</summary>
+              <fieldset class="itinerary-builder field-wide">
+                <legend data-i18n="planner.itineraryDay">Day-by-day itinerary</legend>
+                <div class="itinerary-toolbar">
+                  <label class="field"><span data-i18n="planner.showDay">Day to explore</span><select id="itinerary-day-picker"></select></label>
+                  <button id="regenerate-itinerary" type="button" data-i18n="planner.resetDay">Reset this day’s stops</button>
+                </div>
+                <p id="itinerary-stop-status" class="sample-stop-count" role="status"></p>
+                <div id="itinerary-stop-list"></div>
+                <details class="sample-extras" id="itinerary-add-stops">
+                  <summary data-i18n="planner.addStops">Add a stop</summary>
+                  <div id="itinerary-catalog"></div>
+                  <div class="itinerary-custom">
+                    <label class="field"><span data-i18n="planner.customStop">Custom place or activity</span><input id="custom-itinerary-stop" type="text" maxlength="140" /></label>
+                    <label class="field"><span data-i18n="planner.stopTime">Time of day</span><select id="custom-itinerary-time"><option value="morning" data-i18n="style.morning">Morning</option><option value="afternoon" data-i18n="style.afternoon" selected>Afternoon</option><option value="evening" data-i18n="style.evening">Late afternoon &amp; evening</option></select></label>
+                    <button id="add-custom-itinerary-stop" class="button" type="button" data-i18n="planner.addCustom">Add custom stop</button>
+                    <p id="custom-itinerary-status" class="sample-note" role="status"></p>
+                  </div>
+                </details>
+                <div id="itinerary-list" class="itinerary-list"></div>
+                <p class="itinerary-note">Suggested stops are not reservations. Exact opening hours, tickets, travel times, accessibility, and availability are confirmed in the final quotation.</p>
+              </fieldset>
+            </details>
+            <input id="traveler-count" type="hidden" value="2" />
+            <div class="traveler-composition field-wide" role="group" aria-labelledby="traveler-composition-title">
+              <div class="traveler-composition-head"><strong id="traveler-composition-title">Who is traveling?</strong><span>Maximum 12 guests · the same package estimate is used per traveler until the final quote.</span></div>
+              <label class="field"><span>Adults</span><input id="adult-count" type="number" min="1" max="12" value="2" required /></label>
+              <label class="field"><span>Children</span><input id="child-count" type="number" min="0" max="11" value="0" /></label>
+              <label class="field"><span>Seniors</span><input id="senior-count" type="number" min="0" max="11" value="0" /></label>
+              <p id="traveler-status" aria-live="polite">2 adults · 2 travelers total</p>
+            </div>
+            <section class="budget-advisor field-wide" aria-labelledby="budget-title">
+              <div class="budget-advisor-head">
+                <div>
+                  <h3 id="budget-title">Find options within your budget</h3>
+                  <p id="trip-budget-instructions">Optional. Enter both amounts for the whole group to get suggestions for your package, hotel, activities, transport, and meals.</p>
+                </div>
+                <div class="budget-range-inputs">
+                  <label class="budget-input" for="trip-budget-min"><span>Minimum budget · THB</span><div class="budget-money"><b aria-hidden="true">฿</b><input id="trip-budget-min" type="number" min="1000" step="1" inputmode="numeric" placeholder="15,000" /></div></label>
+                  <label class="budget-input" for="trip-budget-max"><span>Maximum budget · THB</span><div class="budget-money"><b aria-hidden="true">฿</b><input id="trip-budget-max" type="number" min="1000" step="1" inputmode="numeric" placeholder="30,000" /></div></label>
+                </div>
+              </div>
+              <div class="budget-prompt" id="budget-prompt" aria-live="polite">
+                <div><strong id="budget-status">Enter your minimum and maximum budget.</strong><span id="budget-spend">We will show the complete travel options inside your range.</span></div>
+                <button id="apply-budget" type="button" disabled>Use best-fit suggestions</button>
+              </div>
+              <div class="budget-recommendations" id="budget-recommendations" hidden>
+                <article><span>01 · TRAVEL PACKAGE</span><strong id="budget-package-title"></strong><p id="budget-package-copy"></p></article>
+                <article><span>02 · HOTEL ROOM</span><strong id="budget-hotel-title"></strong><p id="budget-hotel-copy"></p></article>
+                <article><span>03 · ATTRACTIONS &amp; ACTIVITIES</span><strong id="budget-activity-title"></strong><p id="budget-activity-copy"></p></article>
+                <article><span>04 · TRANSPORTATION</span><strong id="budget-transport-title"></strong><p id="budget-transport-copy"></p></article>
+                <article><span>05 · MEALS</span><strong id="budget-meal-title"></strong><p id="budget-meal-copy"></p></article>
+              </div>
+              <p class="budget-note" id="budget-note">No meal cost is added unless you enter both meal-budget fields.</p>
+            </section>
+            <fieldset class="tier-picker field-wide">
+              <legend>Comfort level</legend>
+              <div class="tier-picker-grid">
+                <label><input type="radio" name="plan-tier" value="budget" checked /><span><strong>Budget Friendly</strong><small>฿900 / guest / day</small></span></label>
+                <label><input type="radio" name="plan-tier" value="mid" /><span><strong>Mid-range</strong><small>฿1,450 / guest / day</small></span></label>
+                <label><input type="radio" name="plan-tier" value="premium" /><span><strong>Premium</strong><small>฿2,650 / guest / day</small></span></label>
+              </div>
+              <small class="tier-budget-note" id="tier-budget-note">Enter a total budget range to see which comfort levels are affordable.</small>
+            </fieldset>
+            <label class="field field-wide"><span>Hotel</span><select id="hotel-choice"></select><small class="field-hint" id="hotel-range-note">Select a destination and comfort level to see researched hotel examples.</small></label>
+            <label class="field"><span>Room category</span><select id="room-category"><option value="normal" selected>Normal room · base rate</option><option value="family">Family room · +60%</option><option value="presidential">Presidential room · ×4</option></select></label>
+            <label class="field"><span>Room view</span><select id="room-view"><option value="standard" selected>Standard / no special view · included</option><option value="landscape">Landscape view · +10%</option><option value="mountain">Mountain view · +15%</option><option value="sea">Sea view · +25%</option></select></label>
+            <label class="field"><span>Bed type · no price change</span><select id="bed-type"><option value="single">Single bed</option><option value="twin" selected>Twin beds</option><option value="king">King-size bed</option></select><small class="field-hint">Bed choice does not change the room price.</small></label>
+            <label class="field"><span>Number of rooms</span><input id="room-count" type="number" min="1" max="12" value="1" /><small class="field-hint" id="room-capacity-note">Minimum room quantity is calculated from travelers and room category.</small></label>
+            <label class="field"><span>Getting around</span><select id="transport-choice"><option value="none">No Twar Mal transportation · ฿0</option><option value="moto">Motorcycle rental</option><option value="car">Self-drive car</option><option value="driver">Private car + driver</option></select><small class="field-hint" id="transport-policy">Choose a vehicle type and model to see its daily rate.</small></label>
+            <label class="field vehicle-detail-field" hidden><span>Vehicle type</span><select id="vehicle-type"></select></label>
+            <label class="field vehicle-detail-field field-wide" hidden><span>Brand, model &amp; year</span><select id="vehicle-model"></select></label>
+            <label class="field vehicle-count-field" hidden><span id="vehicle-count-label">Vehicles</span><input id="vehicle-count" type="number" min="1" max="12" value="1" /><small class="field-hint" id="vehicle-capacity-note">Minimum quantity is calculated from vehicle capacity.</small></label>
+
+            <details class="planner-options field-wide">
+              <summary data-i18n="planner.preferences">Pickup, accessibility &amp; requests</summary>
+              <div class="form-grid">
+                <label class="field"><span>Arrival or pickup point</span><select id="pickup-point"><option value="Airport or station">Airport or station</option><option value="Hotel">Hotel</option><option value="Meet in the city">Meet in the city</option><option value="No pickup needed">No pickup needed</option></select></label>
+                <label class="field field-wide"><span>Arrival details · optional</span><input id="arrival-details" type="text" placeholder="Flight or train number, arrival time, hotel, or meeting point" /></label>
+                <label class="field field-wide"><span>Must-see places &amp; activities · optional</span><textarea id="must-see" rows="2" placeholder="Temples, beaches, markets, nightlife, accessible activities, or exact places you want included…"></textarea></label>
+                <label class="field"><span>Accessibility preference</span><select id="accessibility-level"><option value="none">No special requirement</option><option value="step-free">Step-free routes</option><option value="wheelchair">Wheelchair-friendly planning</option><option value="reduced-walking">Reduced walking and more rest</option><option value="sensory">Visual, hearing, or sensory support</option><option value="other">Other requirement</option></select></label>
+                <label class="field"><span>Accessibility notes · optional</span><input id="accessibility-notes" type="text" placeholder="Mobility equipment, pace, assistance, or room access" /></label>
+                <label class="field field-wide"><span>Anything you want to add or change?</span><textarea id="special-request" rows="3" placeholder="Places you love, mobility needs, hotel preference, celebrations…"></textarea></label>
+              </div>
+            </details>
+            <details class="planner-options field-wide">
+              <summary data-i18n="planner.meals">Meal planning</summary>
+              <fieldset class="meal-planner field-wide">
+                <legend>Meal planner · restaurant bills are not added</legend>
+                <p>Set a meal budget for the whole trip, then plan breakfast, lunch, or dinner for any day. Customers pay restaurants directly. You can still reserve part of a modest meal budget for one fine-dining experience.</p>
+                <div class="meal-budget-panel">
+                  <div class="budget-range-inputs">
+                    <label class="budget-input" for="meal-budget-min"><span>Meal budget minimum · THB</span><div class="budget-money"><b aria-hidden="true">฿</b><input id="meal-budget-min" type="number" min="0" step="1" inputmode="numeric" placeholder="2,500" /></div><small>Total restaurant allowance for the whole trip.</small></label>
+                    <label class="budget-input" for="meal-budget-max"><span>Meal budget maximum · THB</span><div class="budget-money"><b aria-hidden="true">฿</b><input id="meal-budget-max" type="number" min="0" step="1" inputmode="numeric" placeholder="5,000" /></div><small>This remains outside the website card payment.</small></label>
+                  </div>
+                  <label class="fine-dining-toggle"><input id="meal-fine-dining" type="checkbox" /><span><strong>Keep room for one fine-dining meal</strong><small>Assign it to breakfast, lunch, or dinner below. The planner protects a sensible allowance for that one special meal.</small></span></label>
+                  <p class="meal-budget-status" id="meal-budget-status">Leave both fields blank to add ฿0 for meals. Restaurant, hotel dining, and delivery costs stay outside the estimate.</p>
+                </div>
+                <div class="meal-builder">
+                  <label class="field"><span>Day</span><select id="meal-day"></select></label>
+                  <label class="field"><span>Meal</span><select id="meal-type"><option value="Breakfast">Breakfast</option><option value="Lunch">Lunch</option><option value="Dinner">Dinner</option></select></label>
+                  <label class="field"><span>Preference</span><select id="meal-preference"><option value="Breakfast at hotel">Breakfast at hotel</option><option value="Local favorites &amp; hidden gems">Local favorites &amp; hidden gems</option><option value="Halal-friendly">Halal-friendly</option><option value="Vegetarian-friendly">Vegetarian-friendly</option><option value="High-end restaurant">High-end restaurant</option><option value="Surprise me">Surprise me</option></select></label>
+                  <label class="field"><span>Restaurant</span><input id="restaurant-name" type="text" placeholder="Hotel, restaurant name, or leave for us" /></label>
+                  <button class="meal-add" id="add-meal" type="button">Add this meal <span>＋</span></button>
+                </div>
+                <div class="meal-plan-list" id="meal-plan-list"><span class="meal-empty">No meals planned yet. Restaurant costs stay outside this total.</span></div>
+              </fieldset>
+            </details>
+          </div>
+          <div class="estimate-bar">
+            <div><strong data-i18n="planner.breakdown">Price breakdown</strong><small id="estimate-note">for 2 guests · 3 days · 1 room · 2 hotel nights</small><small id="estimate-breakdown">Package ฿5,400 (activities ฿1,500) + hotel ฿2,800 + transport ฿0 · meals excluded · card ฿8,200</small><small class="estimate-status">Estimate only · final written quote before any real payment</small></div>
+          </div>
+          <p class="estimate-disclaimer">Hotel estimates are added to this total and confirmed for your dates before payment. Restaurant bills are never included. Seasonal rates, availability, taxes, fuel, parking, ferries, overtime, and deposits may change the final confirmed quote.</p>
+        </form>
+
+        <div class="booking-review" hidden>
+          <div class="review-card">
+            <div class="eyebrow">YOUR JOURNEY</div>
+            <h3 id="review-title" tabindex="-1">3 days in Bangkok</h3>
+            <div class="review-lines" id="review-lines"></div>
+            <div class="review-total"><span>Estimated website payment</span><strong id="review-total">฿8,200</strong></div>
+            <small class="review-confirmation-note">Not a confirmed booking · availability and the final written quotation must be accepted first.</small>
+          </div>
+          <div class="checkout-card">
+            <div class="secure-row"><span>◆</span><div><strong>Card payment</strong><small>Prototype checkout · no charge will be made</small></div></div>
+            <p class="demo-warning"><strong>Demonstration only.</strong> Never enter a real card number. Use the safe test details below.</p>
+            <button class="test-data-button" id="fill-test-card" type="button">Fill safe test card</button>
+            <label class="field"><span>Name on card</span><input id="card-name" type="text" autocomplete="off" placeholder="Test Traveler" required /></label>
+            <label class="field"><span>Card number</span><input id="card-number" type="text" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" maxlength="23" required /></label>
+            <div class="mini-fields"><label class="field"><span>Expiry</span><input id="card-expiry" type="text" autocomplete="off" placeholder="MM / YY" maxlength="7" required /></label><label class="field"><span>CVC</span><input id="card-cvc" type="text" inputmode="numeric" autocomplete="off" placeholder="123" maxlength="4" required /></label></div>
+            <button class="button button-full" id="demo-payment" type="button">Complete test booking</button>
+            <p>Nothing is submitted or stored. Live card processing requires a certified payment provider and secure backend before launch.</p>
+          </div>
+          <button class="back-to-plan" type="button">← Edit journey</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-shell" id="account-modal" aria-hidden="true" inert>
+      <div class="modal-backdrop" data-close-account></div>
+      <section class="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-title">
+        <button class="modal-close" type="button" data-close-account aria-label="Close account">×</button>
+        <img src="assets/twar-mal-logo.jpeg" alt="Twar Mal" />
+        <h2 id="account-title">Welcome to Twar Mal.</h2>
+        <p>Save your journey and return whenever you are ready.</p>
+        <p class="demo-warning"><strong>Frontend demonstration only.</strong> Do not use a real password. No account is sent to a server.</p>
+        <div class="account-tabs"><button class="active" type="button" data-account-tab="signin">Sign in</button><button type="button" data-account-tab="signup">Create account</button></div>
+        <form id="signin-form" class="account-form">
+          <label class="field"><span>Email</span><input type="email" required autocomplete="off" placeholder="demo@example.com" /></label>
+          <label class="field"><span>Password</span><input type="password" required autocomplete="off" placeholder="Use a test password" /></label>
+          <button class="button button-full" type="submit">Sign in</button>
+        </form>
+        <form id="signup-form" class="account-form" hidden>
+          <label class="field"><span>Name</span><input id="signup-name" type="text" required autocomplete="name" placeholder="Your name" /></label>
+          <label class="field"><span>Email</span><input type="email" required autocomplete="off" placeholder="demo@example.com" /></label>
+          <label class="field"><span>Password</span><input type="password" required minlength="8" autocomplete="off" placeholder="Use at least 8 test characters" /></label>
+          <button class="button button-full" type="submit">Create account</button>
+        </form>
+        <small>Account access is a frontend preview. Secure authentication will be connected before launch.</small>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="travel-stops.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
