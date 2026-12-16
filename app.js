@@ -6,7 +6,10 @@ const translations = {
   en: {
     "nav.destinations": "Destinations", "nav.packages": "Journeys", "nav.rentals": "Transport", "nav.why": "Why us", "nav.signin": "Sign in", "nav.plan": "Plan my trip",
     "hero.eyebrow": "PRIVATE JOURNEYS · BEAUTIFULLY ARRANGED", "hero.title": "Thailand,<br><em>tailored to you.</em>", "hero.copy": "Plan your hotel, activities, and local rides in Thailand. Choose your dates and see an estimate for your group.", "hero.cta": "Plan my trip", "hero.explore": "Explore travel styles",
-    "hero.art.place": "Krabi", "hero.art.region": "Andaman Coast", "hero.art.action": "Plan a trip to Krabi",
+    "hero.scenes": "Featured destinations",
+    "hero.krabi.name": "Krabi", "hero.krabi.region": "Andaman Coast", "hero.krabi.action": "Plan a trip to Krabi",
+    "hero.chiangMai.name": "Chiang Mai", "hero.chiangMai.region": "Northern Thailand", "hero.chiangMai.action": "Plan a trip to Chiang Mai",
+    "hero.bangkok.name": "Bangkok", "hero.bangkok.region": "Thailand’s capital", "hero.bangkok.action": "Plan a trip to Bangkok",
     "finder.where": "Where would you like to go?", "finder.style": "Travel style", "finder.build": "Build this trip",
     "dates.title": "Trip dates", "dates.start": "Start date", "dates.end": "End date",
     "intro.eyebrow": "YOUR THAILAND, YOUR RHYTHM", "intro.title": "Thailand at<br>your own pace.", "intro.copy": "We begin when you arrive. Choose the places, pace, hotel, restaurants, and how you move—we arrange the details around you.",
@@ -33,7 +36,10 @@ const translations = {
   th: {
     "nav.destinations": "จุดหมาย", "nav.packages": "แพ็กเกจ", "nav.rentals": "การเดินทาง", "nav.why": "ทำไมต้องเรา", "nav.signin": "เข้าสู่ระบบ", "nav.plan": "วางแผนทริป",
     "hero.eyebrow": "ทริปส่วนตัว · ออกแบบอย่างพิถีพิถัน", "hero.title": "เที่ยวเมืองไทย<br><em>ในแบบของคุณ</em>", "hero.copy": "วางแผนที่พัก กิจกรรม และการเดินทางในไทย เลือกวันที่แล้วดูค่าใช้จ่ายโดยประมาณสำหรับทั้งกลุ่ม", "hero.cta": "วางแผนทริปของฉัน", "hero.explore": "ดูสไตล์การเที่ยว",
-    "hero.art.place": "กระบี่", "hero.art.region": "ชายฝั่งอันดามัน", "hero.art.action": "วางแผนทริปกระบี่",
+    "hero.scenes": "จุดหมายแนะนำ",
+    "hero.krabi.name": "กระบี่", "hero.krabi.region": "ชายฝั่งอันดามัน", "hero.krabi.action": "วางแผนทริปกระบี่",
+    "hero.chiangMai.name": "เชียงใหม่", "hero.chiangMai.region": "ภาคเหนือของไทย", "hero.chiangMai.action": "วางแผนทริปเชียงใหม่",
+    "hero.bangkok.name": "กรุงเทพฯ", "hero.bangkok.region": "เมืองหลวงของไทย", "hero.bangkok.action": "วางแผนทริปกรุงเทพฯ",
     "finder.where": "อยากไปที่ไหน?", "finder.style": "สไตล์การเที่ยว", "finder.build": "สร้างทริปนี้",
     "dates.title": "วันที่เดินทาง", "dates.start": "วันเริ่มต้น", "dates.end": "วันสิ้นสุด",
     "intro.eyebrow": "เมืองไทยของคุณ จังหวะของคุณ", "intro.title": "เที่ยวเมืองไทย<br>ในจังหวะของคุณ", "intro.copy": "เราเริ่มดูแลตั้งแต่คุณมาถึง เลือกสถานที่ จังหวะ ที่พัก ร้านอาหาร และการเดินทาง แล้วเราจัดรายละเอียดทั้งหมดให้",
@@ -1572,7 +1578,16 @@ function calculateEstimate() {
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const entranceAnimations = new WeakMap();
+const hero = qs(".hero");
 const heroStage = qs(".hero-stage");
+const heroSceneControls = qs(".hero-scene-controls");
+const heroSceneButtons = qsa("[data-hero-scene-choice]", heroSceneControls);
+const heroSceneImages = qsa("[data-hero-image]", heroStage);
+const heroSceneCaption = qs("#hero-scene-caption");
+const heroSceneAction = qs("[data-hero-destination]");
+const heroSceneMessage = qs(".hero-scene-message");
+const heroSceneKeys = { Krabi: "krabi", "Chiang Mai": "chiangMai", Bangkok: "bangkok" };
+let heroSceneRequest = 0;
 const heroTiltMotion = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 let heroTiltFrame = 0;
 
@@ -1580,6 +1595,8 @@ function resetHeroTilt() {
   cancelAnimationFrame(heroTiltFrame);
   heroStage.style.removeProperty("--hero-tilt-x");
   heroStage.style.removeProperty("--hero-tilt-y");
+  heroStage.style.removeProperty("--hero-reflection-x");
+  heroStage.style.removeProperty("--hero-reflection-y");
 }
 
 heroStage.addEventListener("pointermove", (event) => {
@@ -1591,11 +1608,52 @@ heroStage.addEventListener("pointermove", (event) => {
     const y = (event.clientY - bounds.top) / bounds.height - 0.5;
     heroStage.style.setProperty("--hero-tilt-x", `${-y * 14}deg`);
     heroStage.style.setProperty("--hero-tilt-y", `${x * 18}deg`);
+    heroStage.style.setProperty("--hero-reflection-x", `${x * 65}%`);
+    heroStage.style.setProperty("--hero-reflection-y", `${y * 55}%`);
   });
 });
 heroStage.addEventListener("pointerleave", resetHeroTilt);
 heroStage.addEventListener("pointercancel", resetHeroTilt);
 heroTiltMotion.addEventListener("change", resetHeroTilt);
+
+function renderHeroSceneCopy() {
+  const key = `hero.${heroSceneKeys[hero.dataset.heroScene]}`;
+  const copy = translations[currentLanguage];
+  qs("strong", heroSceneCaption).textContent = copy[`${key}.name`];
+  qs("span", heroSceneCaption).textContent = copy[`${key}.region`];
+  qs("span", heroSceneAction).textContent = copy[`${key}.action`];
+  heroSceneControls.setAttribute("aria-label", copy["hero.scenes"]);
+}
+
+heroSceneControls.hidden = false;
+heroSceneButtons.forEach((button) => button.addEventListener("click", async () => {
+  const scene = button.dataset.heroSceneChoice;
+  const request = ++heroSceneRequest;
+  heroSceneControls.removeAttribute("aria-busy");
+  heroSceneMessage.hidden = true;
+  if (hero.dataset.heroScene === scene) return;
+  const image = heroSceneImages.find((item) => item.dataset.heroImage === scene);
+  heroSceneControls.setAttribute("aria-busy", "true");
+  try {
+    if (!image.getAttribute("src")) image.src = image.dataset.src;
+    await image.decode();
+  } catch {
+    if (request !== heroSceneRequest) return;
+    if (image.dataset.src) image.removeAttribute("src");
+    heroSceneMessage.textContent = l("The image couldn’t load. Try this destination again.", "โหลดภาพไม่สำเร็จ ลองเลือกจุดหมายนี้อีกครั้ง");
+    heroSceneMessage.hidden = false;
+    heroSceneControls.removeAttribute("aria-busy");
+    return;
+  }
+  if (request !== heroSceneRequest) return;
+  hero.dataset.heroScene = scene;
+  heroSceneAction.dataset.heroDestination = scene;
+  heroSceneButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+  heroSceneImages.forEach((item) => item.classList.toggle("active", item === image));
+  renderHeroSceneCopy();
+  heroSceneControls.removeAttribute("aria-busy");
+  animateEntrance(heroSceneCaption, { distance: 5, duration: 350 });
+}));
 
 function animateEntrance(element, { distance = 8, opacity = 0.55, duration = 300, delay = 0 } = {}) {
   entranceAnimations.get(element)?.cancel();
@@ -2412,6 +2470,7 @@ function applyCurrentLanguage() {
     if (value) element.innerHTML = value;
   });
   applyPlannerStaticLanguage();
+  renderHeroSceneCopy();
   if (!directory.hidden) filterDestinationDirectory();
   syncDateRange(quickDates);
   syncDateRange(plannerDates);
