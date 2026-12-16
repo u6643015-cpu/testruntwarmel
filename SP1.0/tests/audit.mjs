@@ -26,8 +26,8 @@ check(dataBoundary > 0, "Could not locate the application data boundary.");
 const context = {};
 vm.createContext(context);
 const routeSource = app.slice(app.indexOf("const itineraryPeriods ="), app.indexOf("function itineraryFromRoute("));
-vm.runInContext(`${stopSource}\n${app.slice(0, dataBoundary)}\n${routeSource}\nglobalThis.__audit = { destinations, translations, travelStops, travelRoute, styleRoutePatterns, hotelProfiles, hotelCatalog, vehicleCatalog, pricing, budgetProfiles, chargedHotelNights, roundedHundred, roomCapacity, requiredRoomCount, requiredVehicleCount, allowedBudgetOverage, travelerPartyTotal };`, context);
-const { destinations, translations, travelStops, travelRoute, styleRoutePatterns, hotelProfiles, hotelCatalog, vehicleCatalog, pricing, budgetProfiles, chargedHotelNights, roundedHundred, roomCapacity, requiredRoomCount, requiredVehicleCount, allowedBudgetOverage, travelerPartyTotal } = context.__audit;
+vm.runInContext(`${stopSource}\n${app.slice(0, dataBoundary)}\n${routeSource}\nglobalThis.__audit = { destinations, translations, travelStops, travelRoute, styleRoutePatterns, hotelProfiles, hotelCatalog, hotelRoomViews, roomViewsFor, vehicleCatalog, pricing, budgetProfiles, chargedHotelNights, roundedHundred, roomCapacity, requiredRoomCount, requiredVehicleCount, allowedBudgetOverage, travelerPartyTotal };`, context);
+const { destinations, translations, travelStops, travelRoute, styleRoutePatterns, hotelProfiles, hotelCatalog, hotelRoomViews, roomViewsFor, vehicleCatalog, pricing, budgetProfiles, chargedHotelNights, roundedHundred, roomCapacity, requiredRoomCount, requiredVehicleCount, allowedBudgetOverage, travelerPartyTotal } = context.__audit;
 
 check(destinations.length === 23, `Expected 23 destinations, found ${destinations.length}.`);
 check(new Set(destinations).size === destinations.length, "Destination names must be unique.");
@@ -69,6 +69,27 @@ for (const destination of destinations) {
     }
   }
 }
+
+const hotelsPerDestination = Object.values(hotelCatalog).map(({ budget, mid, premium }) => [...budget, ...mid, ...premium]);
+const hotelNames = new Set(hotelsPerDestination.flat());
+for (const [hotel, { views, source }] of Object.entries(hotelRoomViews)) {
+  check(hotelNames.has(hotel), `Unknown hotel in room views: ${hotel}`);
+  check(views.length === new Set(views).size, `${hotel} has duplicate view choices.`);
+  check(/^https:\/\//.test(source), `${hotel} needs a hotel source for its special views.`);
+  for (const view of views) {
+    check(pricing.roomViewMultipliers[view] > 1 && Boolean(translations.en[`rooms.${view}`] && translations.th[`rooms.${view}`]),
+      `${hotel} has a view without a surcharge or translation: ${view}`);
+  }
+}
+check([...roomViewsFor("The Nai Harn Phuket")].join() === "standard,mountain,sea", "Phuket coastal mountain hotel needs both special views.");
+check([...roomViewsFor("ibis Styles Phuket Bangtao")].join() === "standard,city,landscape", "Phuket town-facing rooms must have their own views.");
+check([...roomViewsFor("The Memory at On On Hotel")].join() === "standard", "A Phuket Old Town hotel must not inherit coastal views.");
+check([...roomViewsFor("The Okura Prestige Bangkok")].join() === "standard,city", "Bangkok skyline hotel must offer city view.");
+destinations.forEach((destination, index) => {
+  check(hotelsPerDestination[index].some((hotel) => roomViewsFor(hotel).length > 1),
+    `${destination} should include at least one hotel with a documented special view.`);
+});
+check([...roomViewsFor(undefined)].join() === "standard", "Unspecified hotel should only estimate standard view.");
 
 const fleetRequirements = {
   moto: ["Scooter", "Sport scooter", "Touring scooter", "Touring"],
@@ -141,7 +162,10 @@ check(/const nights = hotelSelect\.value === "own" \? 0 : chargedHotelNights\(da
 check(/return Math\.max\(1, days - 1\)/.test(app), "One-day journeys must charge one hotel night.");
 check(/if \(!validatePreviewCard\(\)\) return;/.test(app), "Preview checkout is missing card validation.");
 check(/vehicleTypeSelect\.value = "";\s*\n\s*syncTransportFields\(true\)/.test(app), "Changing transport modes must reset to that mode's starting vehicle category.");
-check(/modal === plannerModal[\s\S]*?checkout-card input[\s\S]*?input\.value = ""/.test(app), "Card details must be cleared when the planner closes.");
+check(/function clearPreviewCard\(\)[\s\S]*?checkout-card input[\s\S]*?input\.value = ""/.test(app)
+  && /if \(modal === plannerModal\) clearPreviewCard\(\)/.test(app)
+  && /if \(!validatePreviewCard\(\)\) return;\s*clearPreviewCard\(\)/.test(app),
+  "Card details must be cleared when the planner closes or checkout succeeds.");
 check(/returnFocus\?\.isConnected[\s\S]*?returnFocus\.focus\(\)/.test(app), "Closing a modal must restore keyboard focus to its opener.");
 check(/rows\.push\(\[l\("Special requests"[\s\S]*?specialRequest\]\)/.test(app), "Special requests are missing from the booking review.");
 check(/const hasBudget = range\.hasMinimum && range\.hasMaximum;/.test(app), "Meal allowance must require an explicit minimum and maximum.");
@@ -213,5 +237,5 @@ if (failures.length) {
   process.exitCode = 1;
 } else {
   console.log(`Audit passed: ${checks.toLocaleString()} checks and ${calculationScenarios.toLocaleString()} price scenarios.`);
-  console.log(`Coverage: ${destinations.length} destinations, ${destinations.length * 9} hotels, ${Object.values(vehicleCatalog).flat().length} vehicles.`);
+  console.log(`Coverage: ${destinations.length} destinations, ${hotelsPerDestination.flat().length} hotels, ${Object.values(vehicleCatalog).flat().length} vehicles.`);
 }

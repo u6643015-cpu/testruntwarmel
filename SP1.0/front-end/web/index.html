@@ -60,6 +60,7 @@
             <div class="hero-stage" aria-hidden="true">
               <div class="hero-sculpture">
                 <span class="hero-orbit"></span>
+                <span class="hero-glint"></span>
                 <div class="hero-arch">
                   <div class="hero-arch-window">
                     <img src="assets/krabi-diorama.jpg" width="1000" height="1249" alt="" fetchpriority="high" draggable="false" />
@@ -357,7 +358,7 @@
         <button class="modal-close" type="button" data-close-modal aria-label="Close planner">×</button>
         <div class="planner-heading">
           <h2 id="planner-title">Plan your trip</h2>
-          <div class="step-indicator" aria-hidden="true"><span class="active">1</span><i></i><span>2</span></div>
+          <div class="step-indicator" aria-hidden="true"><span class="active">1</span><i></i><span>2</span><i></i><span>3</span></div>
         </div>
         <form id="planner-form">
           <div class="estimate-dock">
@@ -441,7 +442,12 @@
             </fieldset>
             <label class="field field-wide"><span>Hotel</span><select id="hotel-choice"></select><small class="field-hint" id="hotel-range-note">Select a destination and comfort level to see researched hotel examples.</small></label>
             <label class="field"><span>Room category</span><select id="room-category"><option value="normal" selected>Normal room · base rate</option><option value="family">Family room · +60%</option><option value="presidential">Presidential room · ×4</option></select></label>
-            <label class="field"><span>Room view</span><select id="room-view"><option value="standard" selected>Standard / no special view · included</option><option value="landscape">Landscape view · +10%</option><option value="mountain">Mountain view · +15%</option><option value="sea">Sea view · +25%</option></select></label>
+            <div class="field room-view-field">
+              <label for="room-view">Room view</label>
+              <select id="room-view" aria-describedby="room-view-note"><option value="standard">Standard view · included</option></select>
+              <small class="field-hint" id="room-view-note"></small>
+              <a id="room-view-source" target="_blank" rel="noopener noreferrer" data-i18n="rooms.source" hidden>See hotel room details ↗</a>
+            </div>
             <label class="field"><span>Bed type · no price change</span><select id="bed-type"><option value="single">Single bed</option><option value="twin" selected>Twin beds</option><option value="king">King-size bed</option></select><small class="field-hint">Bed choice does not change the room price.</small></label>
             <label class="field"><span>Number of rooms</span><input id="room-count" type="number" min="1" max="12" value="1" /><small class="field-hint" id="room-capacity-note">Minimum room quantity is calculated from travelers and room category.</small></label>
             <label class="field"><span>Getting around</span><select id="transport-choice"><option value="none">No Twar Mal transportation · ฿0</option><option value="moto">Motorcycle rental</option><option value="car">Self-drive car</option><option value="driver">Private car + driver</option></select><small class="field-hint" id="transport-policy">Choose a vehicle type and model to see its daily rate.</small></label>
@@ -510,6 +516,21 @@
           </div>
           <button class="back-to-plan" type="button">← Edit journey</button>
         </div>
+
+        <section class="booking-confirmation" id="booking-confirmation" aria-labelledby="booking-confirmation-title" hidden>
+          <div class="confirmation-art" aria-hidden="true">
+            <span class="confirmation-orbit"></span>
+            <span class="confirmation-stamp"><span class="confirmation-check"></span></span>
+            <span class="confirmation-spark">✦</span>
+            <span class="confirmation-spark">✦</span>
+            <span class="confirmation-spark">✦</span>
+          </div>
+          <h3 id="booking-confirmation-title" tabindex="-1" data-i18n="confirmation.title">Test booking complete</h3>
+          <p id="confirmation-destination"></p>
+          <p id="confirmation-dates"></p>
+          <p class="confirmation-note" data-i18n="confirmation.copy">Your checkout preview is complete. No reservation was placed and no card was charged.</p>
+          <button class="button button-gold confirmation-done" type="button" data-close-modal data-i18n="confirmation.done">Back to exploring</button>
+        </section>
       </section>
     </div>
 

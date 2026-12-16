@@ -19,7 +19,7 @@ Then open `http://localhost:4173`.
 ## Current scope
 
 - 23 Thailand destinations
-- 207 categorized hotel examples and 32 vehicle choices
+- 208 categorized hotel examples and 32 vehicle choices
 - 1-day, 3-day, 7-day, 14-day, and custom-duration journeys
 - Budget-aware hotel, activity, dining, travel-style, and transportation suggestions
 - Capacity-aware room and vehicle quantities with transparent price breakdowns
