@@ -44,7 +44,7 @@
     </header>
 
     <main id="main">
-      <section class="hero" id="top" aria-labelledby="hero-heading">
+      <section class="hero" id="top" data-hero-scene="Krabi" aria-labelledby="hero-heading">
         <div class="hero-atmosphere" aria-hidden="true">
           <span class="hero-dawn"></span>
           <span class="hero-light-halo"></span>
@@ -71,17 +71,28 @@
                 <span class="hero-glint hero-glint-low"></span>
                 <div class="hero-arch">
                   <div class="hero-arch-window">
-                    <img src="assets/krabi-diorama.jpg" width="1000" height="1249" alt="" fetchpriority="high" draggable="false" />
+                    <img class="hero-scene-image active" data-hero-image="Krabi" src="assets/krabi-diorama.jpg" width="1000" height="1249" alt="" fetchpriority="high" draggable="false" />
+                    <img class="hero-scene-image" data-hero-image="Chiang Mai" data-src="assets/lanna-at-dusk.jpg" width="1440" height="960" alt="" decoding="async" draggable="false" />
+                    <img class="hero-scene-image" data-hero-image="Bangkok" data-src="assets/bangkok-after-dark.jpg" width="1050" height="700" alt="" decoding="async" draggable="false" />
+                    <span class="hero-reflection"></span>
                   </div>
                 </div>
                 <span class="hero-compass">✦</span>
               </div>
             </div>
             <figcaption class="hero-caption">
-              <p><strong data-i18n="hero.art.place">Krabi</strong><span data-i18n="hero.art.region">Andaman Coast</span></p>
-              <button class="hero-art-action" type="button" data-hero-destination="Krabi">
-                <span data-i18n="hero.art.action">Plan a trip to Krabi</span><span aria-hidden="true">↗</span>
-              </button>
+              <div class="hero-scene-controls" role="group" aria-label="Featured destinations" hidden>
+                <button type="button" data-hero-scene-choice="Krabi" aria-pressed="true" data-i18n="hero.krabi.name">Krabi</button>
+                <button type="button" data-hero-scene-choice="Chiang Mai" aria-pressed="false" data-i18n="hero.chiangMai.name">Chiang Mai</button>
+                <button type="button" data-hero-scene-choice="Bangkok" aria-pressed="false" data-i18n="hero.bangkok.name">Bangkok</button>
+              </div>
+              <div class="hero-scene-details">
+                <p id="hero-scene-caption" aria-live="polite"><strong>Krabi</strong><span>Andaman Coast</span></p>
+                <button class="hero-art-action" type="button" data-hero-destination="Krabi">
+                  <span>Plan a trip to Krabi</span><span aria-hidden="true">↗</span>
+                </button>
+              </div>
+              <p class="hero-scene-message" role="status" hidden></p>
             </figcaption>
           </figure>
         </div>
