@@ -5,11 +5,13 @@ const destinations = [
 const translations = {
   en: {
     "nav.destinations": "Destinations", "nav.packages": "Journeys", "nav.rentals": "Transport", "nav.why": "Why us", "nav.signin": "Sign in", "nav.plan": "Plan my trip",
-    "hero.eyebrow": "PRIVATE JOURNEYS · BEAUTIFULLY ARRANGED", "hero.title": "Thailand,<br><em>tailored to you.</em>", "hero.copy": "Plan your hotel, activities, and local rides in Thailand. Choose your dates and see an estimate for your group.", "hero.cta": "Plan my trip", "hero.explore": "Explore travel styles",
+    "hero.eyebrow": "PRIVATE JOURNEYS · BEAUTIFULLY ARRANGED", "hero.title": '<span class="hero-title-line"><span>Thailand,</span></span> <span class="hero-title-line"><em>tailored to you.</em></span>', "hero.copy": "Plan your hotel, activities, and local rides in Thailand. Choose your dates and see an estimate for your group.", "hero.cta": "Plan my trip", "hero.explore": "Explore travel styles",
     "hero.scenes": "Featured destinations",
     "hero.krabi.name": "Krabi", "hero.krabi.region": "Andaman Coast", "hero.krabi.action": "Plan a trip to Krabi",
     "hero.chiangMai.name": "Chiang Mai", "hero.chiangMai.region": "Northern Thailand", "hero.chiangMai.action": "Plan a trip to Chiang Mai",
     "hero.bangkok.name": "Bangkok", "hero.bangkok.region": "Thailand’s capital", "hero.bangkok.action": "Plan a trip to Bangkok",
+    "suitcase.title": "Travel suitcase", "suitcase.storage": "Saved on this device", "suitcase.session": "Saved for this visit",
+    "suitcase.packing": "Packing checklist", "suitcase.id": "Passport or ID", "suitcase.documents": "Travel documents", "suitcase.charger": "Phone charger", "suitcase.swimwear": "Swimwear",
     "finder.where": "Where would you like to go?", "finder.style": "Travel style", "finder.build": "Build this trip",
     "dates.title": "Trip dates", "dates.start": "Start date", "dates.end": "End date",
     "intro.eyebrow": "YOUR THAILAND, YOUR RHYTHM", "intro.title": "Thailand at<br>your own pace.", "intro.copy": "We begin when you arrive. Choose the places, pace, hotel, restaurants, and how you move—we arrange the details around you.",
@@ -35,11 +37,13 @@ const translations = {
   },
   th: {
     "nav.destinations": "จุดหมาย", "nav.packages": "แพ็กเกจ", "nav.rentals": "การเดินทาง", "nav.why": "ทำไมต้องเรา", "nav.signin": "เข้าสู่ระบบ", "nav.plan": "วางแผนทริป",
-    "hero.eyebrow": "ทริปส่วนตัว · ออกแบบอย่างพิถีพิถัน", "hero.title": "เที่ยวเมืองไทย<br><em>ในแบบของคุณ</em>", "hero.copy": "วางแผนที่พัก กิจกรรม และการเดินทางในไทย เลือกวันที่แล้วดูค่าใช้จ่ายโดยประมาณสำหรับทั้งกลุ่ม", "hero.cta": "วางแผนทริปของฉัน", "hero.explore": "ดูสไตล์การเที่ยว",
+    "hero.eyebrow": "ทริปส่วนตัว · ออกแบบอย่างพิถีพิถัน", "hero.title": '<span class="hero-title-line"><span>เที่ยวเมืองไทย</span></span> <span class="hero-title-line"><em>ในแบบของคุณ</em></span>', "hero.copy": "วางแผนที่พัก กิจกรรม และการเดินทางในไทย เลือกวันที่แล้วดูค่าใช้จ่ายโดยประมาณสำหรับทั้งกลุ่ม", "hero.cta": "วางแผนทริปของฉัน", "hero.explore": "ดูสไตล์การเที่ยว",
     "hero.scenes": "จุดหมายแนะนำ",
     "hero.krabi.name": "กระบี่", "hero.krabi.region": "ชายฝั่งอันดามัน", "hero.krabi.action": "วางแผนทริปกระบี่",
     "hero.chiangMai.name": "เชียงใหม่", "hero.chiangMai.region": "ภาคเหนือของไทย", "hero.chiangMai.action": "วางแผนทริปเชียงใหม่",
     "hero.bangkok.name": "กรุงเทพฯ", "hero.bangkok.region": "เมืองหลวงของไทย", "hero.bangkok.action": "วางแผนทริปกรุงเทพฯ",
+    "suitcase.title": "กระเป๋าเดินทาง", "suitcase.storage": "บันทึกในอุปกรณ์นี้", "suitcase.session": "บันทึกสำหรับการเข้าชมครั้งนี้",
+    "suitcase.packing": "รายการจัดกระเป๋า", "suitcase.id": "หนังสือเดินทางหรือบัตรประจำตัว", "suitcase.documents": "เอกสารการเดินทาง", "suitcase.charger": "ที่ชาร์จโทรศัพท์", "suitcase.swimwear": "ชุดว่ายน้ำ",
     "finder.where": "อยากไปที่ไหน?", "finder.style": "สไตล์การเที่ยว", "finder.build": "สร้างทริปนี้",
     "dates.title": "วันที่เดินทาง", "dates.start": "วันเริ่มต้น", "dates.end": "วันสิ้นสุด",
     "intro.eyebrow": "เมืองไทยของคุณ จังหวะของคุณ", "intro.title": "เที่ยวเมืองไทย<br>ในจังหวะของคุณ", "intro.copy": "เราเริ่มดูแลตั้งแต่คุณมาถึง เลือกสถานที่ จังหวะ ที่พัก ร้านอาหาร และการเดินทาง แล้วเราจัดรายละเอียดทั้งหมดให้",
@@ -1588,6 +1592,78 @@ const heroSceneAction = qs("[data-hero-destination]");
 const heroSceneMessage = qs(".hero-scene-message");
 const heroSceneKeys = { Krabi: "krabi", "Chiang Mai": "chiangMai", Bangkok: "bangkok" };
 let heroSceneRequest = 0;
+const suitcase = qs("#travel-suitcase");
+const suitcaseSave = qs("#suitcase-save");
+const suitcaseList = qs("#suitcase-destinations");
+const suitcaseCount = qs("#suitcase-count");
+const suitcaseStatus = qs("#suitcase-status");
+const packingInputs = qsa("[data-packing-item]", suitcase);
+const suitcaseStorageKey = "twarMalSuitcase";
+let suitcaseCanStore = true;
+let storedSuitcase;
+try {
+  storedSuitcase = JSON.parse(localStorage.getItem(suitcaseStorageKey));
+} catch {
+  suitcaseCanStore = false;
+}
+const suitcaseDestinations = new Set((Array.isArray(storedSuitcase?.destinations) ? storedSuitcase.destinations : [])
+  .filter((scene) => Object.hasOwn(heroSceneKeys, scene)));
+const packedItems = new Set(Array.isArray(storedSuitcase?.packed) ? storedSuitcase.packed : []);
+
+function saveSuitcase() {
+  try {
+    localStorage.setItem(suitcaseStorageKey, JSON.stringify({ destinations: [...suitcaseDestinations], packed: [...packedItems] }));
+    suitcaseCanStore = true;
+  } catch {
+    suitcaseCanStore = false;
+  }
+}
+
+function renderSuitcase() {
+  const scene = hero.dataset.heroScene;
+  const copy = translations[currentLanguage];
+  const sceneName = copy[`hero.${heroSceneKeys[scene]}.name`];
+  const saved = suitcaseDestinations.has(scene);
+  suitcaseSave.textContent = l(`Save ${sceneName}`, `บันทึก${sceneName}`);
+  suitcaseSave.setAttribute("aria-pressed", String(saved));
+  suitcaseCount.hidden = !suitcaseDestinations.size;
+  suitcaseCount.textContent = suitcaseDestinations.size;
+  qs(".suitcase-actions small").textContent = copy[suitcaseCanStore ? "suitcase.storage" : "suitcase.session"];
+  suitcaseList.hidden = !suitcaseDestinations.size;
+  suitcaseList.replaceChildren(...Array.from(suitcaseDestinations, (destination) => {
+    const row = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = copy[`hero.${heroSceneKeys[destination]}.action`];
+    button.addEventListener("click", () => openPlanner({ destination }));
+    row.append(button);
+    return row;
+  }));
+  packingInputs.forEach((input) => { input.checked = packedItems.has(input.dataset.packingItem); });
+}
+
+suitcaseSave.addEventListener("click", () => {
+  const scene = hero.dataset.heroScene;
+  const wasSaved = suitcaseDestinations.delete(scene);
+  if (!wasSaved) suitcaseDestinations.add(scene);
+  saveSuitcase();
+  renderSuitcase();
+  const name = translations[currentLanguage][`hero.${heroSceneKeys[scene]}.name`];
+  suitcaseStatus.textContent = wasSaved
+    ? l(`Removed ${name} from the suitcase.`, `นำ${name}ออกจากกระเป๋าเดินทางแล้ว`)
+    : l(`Saved ${name} in the suitcase.`, `บันทึก${name}ในกระเป๋าเดินทางแล้ว`);
+  animateEntrance(suitcaseCount, { distance: 3, duration: 250 });
+});
+packingInputs.forEach((input) => input.addEventListener("change", () => {
+  const item = input.dataset.packingItem;
+  if (input.checked) packedItems.add(item);
+  else packedItems.delete(item);
+  saveSuitcase();
+  const storageMessage = suitcaseCanStore ? "suitcase.storage" : "suitcase.session";
+  qs(".suitcase-actions small").textContent = translations[currentLanguage][storageMessage];
+}));
+suitcase.hidden = false;
+renderSuitcase();
 const heroTiltMotion = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 let heroTiltFrame = 0;
 
@@ -1647,6 +1723,7 @@ heroSceneButtons.forEach((button) => button.addEventListener("click", async () =
   }
   if (request !== heroSceneRequest) return;
   hero.dataset.heroScene = scene;
+  renderSuitcase();
   heroSceneAction.dataset.heroDestination = scene;
   heroSceneButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
   heroSceneImages.forEach((item) => item.classList.toggle("active", item === image));
@@ -1683,6 +1760,24 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
   qsa(".intro-copy, .section-heading-row, .trip-tool, .tier-card, .package-card, .final-cta-content")
     .forEach((element) => sectionObserver.observe(element));
 }
+
+const travelTransition = qs(".travel-transition");
+
+function playTravelTransition() {
+  if (reducedMotion.matches || typeof travelTransition.animate !== "function") return;
+  entranceAnimations.get(travelTransition)?.cancel();
+  const transition = travelTransition.animate([
+    { transform: "translateX(-110%)", opacity: 0 },
+    { transform: "translateX(-40%)", opacity: .72, offset: .36 },
+    { transform: "translateX(108%)", opacity: 0 }
+  ], { duration: 640, easing: "cubic-bezier(.3, .02, .6, 1)" });
+  entranceAnimations.set(travelTransition, transition);
+}
+
+qsa(".nav-links a, .hero .play-link").forEach((link) => link.addEventListener("click", (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  playTravelTransition();
+}));
 
 const plannerDialog = qs(".planner-modal");
 const bookingConfirmation = qs("#booking-confirmation");
@@ -1749,6 +1844,7 @@ function openPlanner(options = {}) {
   document.body.classList.add("modal-open");
   plannerDialog.scrollTop = 0;
   destinationSelect.focus({ preventScroll: true });
+  playTravelTransition();
 }
 
 function clearPreviewCard() {
@@ -2342,6 +2438,7 @@ plannerForm.addEventListener("submit", (event) => {
   plannerDialog.scrollTop = 0;
   qs("#review-title").focus({ preventScroll: true });
   animateEntrance(bookingReview);
+  if (event.submitter) playTravelTransition();
 });
 
 qs(".back-to-plan").addEventListener("click", () => {
@@ -2349,6 +2446,7 @@ qs(".back-to-plan").addEventListener("click", () => {
   plannerDialog.scrollTop = planScrollTop;
   (planReviewOpener || qs("#review-trip-button")).focus({ preventScroll: true });
   animateEntrance(plannerForm);
+  playTravelTransition();
 });
 
 qsa(".checkout-card input").forEach((input) => input.addEventListener("input", () => input.setCustomValidity("")));
@@ -2471,6 +2569,7 @@ function applyCurrentLanguage() {
   });
   applyPlannerStaticLanguage();
   renderHeroSceneCopy();
+  renderSuitcase();
   if (!directory.hidden) filterDestinationDirectory();
   syncDateRange(quickDates);
   syncDateRange(plannerDates);

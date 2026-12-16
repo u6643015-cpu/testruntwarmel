@@ -14,6 +14,7 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="travel-transition" aria-hidden="true"></div>
 
     <header class="site-header">
       <nav class="nav-shell" aria-label="Primary navigation">
@@ -48,21 +49,50 @@
         <div class="hero-atmosphere" aria-hidden="true">
           <span class="hero-dawn"></span>
           <span class="hero-light-halo"></span>
+          <span class="hero-sky-curtain"></span>
         </div>
         <div class="hero-grain" aria-hidden="true"></div>
         <div class="hero-layout shell">
           <div class="hero-content">
             <div class="eyebrow light" data-i18n="hero.eyebrow">PRIVATE JOURNEYS · BEAUTIFULLY ARRANGED</div>
-            <h1 id="hero-heading" data-i18n="hero.title">Thailand,<br /><em>tailored to you.</em></h1>
+            <h1 id="hero-heading" data-i18n="hero.title"><span class="hero-title-line"><span>Thailand,</span></span> <span class="hero-title-line"><em>tailored to you.</em></span></h1>
             <p data-i18n="hero.copy">Plan your hotel, activities, and local rides in Thailand. Choose your dates and see an estimate for your group.</p>
             <div class="hero-cta-row">
               <button class="button button-gold open-planner" type="button" data-i18n="hero.cta">Plan my trip</button>
               <a class="play-link" href="#travel-style"><span aria-hidden="true">↘</span><span data-i18n="hero.explore">Explore travel styles</span></a>
             </div>
+            <details class="hero-suitcase" id="travel-suitcase" hidden>
+              <summary>
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M8 7v13m8-13v13"/></svg>
+                <span data-i18n="suitcase.title">Travel suitcase</span>
+                <span class="suitcase-count" id="suitcase-count" hidden></span>
+              </summary>
+              <div class="suitcase-content">
+                <div class="suitcase-actions">
+                  <button class="suitcase-save" id="suitcase-save" type="button" aria-pressed="false"></button>
+                  <small data-i18n="suitcase.storage">Saved on this device</small>
+                </div>
+                <ul class="suitcase-destinations" id="suitcase-destinations" hidden></ul>
+                <details class="suitcase-packing">
+                  <summary data-i18n="suitcase.packing">Packing checklist</summary>
+                  <ul class="suitcase-checklist">
+                    <li><label><input type="checkbox" data-packing-item="id" /><span data-i18n="suitcase.id">Passport or ID</span></label></li>
+                    <li><label><input type="checkbox" data-packing-item="documents" /><span data-i18n="suitcase.documents">Travel documents</span></label></li>
+                    <li><label><input type="checkbox" data-packing-item="charger" /><span data-i18n="suitcase.charger">Phone charger</span></label></li>
+                    <li><label><input type="checkbox" data-packing-item="swimwear" /><span data-i18n="suitcase.swimwear">Swimwear</span></label></li>
+                  </ul>
+                </details>
+                <span class="sr-only" id="suitcase-status" role="status"></span>
+              </div>
+            </details>
           </div>
           <figure class="hero-gallery">
             <div class="hero-stage" aria-hidden="true">
               <div class="hero-sculpture">
+                <svg class="hero-flight-route" viewBox="0 0 500 475" fill="none" focusable="false" aria-hidden="true">
+                  <path id="hero-flight-path" pathLength="1" d="M35 371C43 295 8 242 56 170C108 92 235 40 331 74C414 104 451 171 464 241C477 308 463 361 414 396" />
+                  <path class="hero-flight-plane" d="M414 396l-8-10 2-2 12 7 9-10c2-2 4-2 5-1s1 3-1 5l-10 9 7 12-2 2-10-8-6 4-4-4z" />
+                </svg>
                 <span class="hero-orbit">
                   <span class="hero-orbit-signal"></span>
                   <span class="hero-orbit-bead"></span>
@@ -75,6 +105,7 @@
                     <img class="hero-scene-image" data-hero-image="Chiang Mai" data-src="assets/lanna-at-dusk.jpg" width="1440" height="960" alt="" decoding="async" draggable="false" />
                     <img class="hero-scene-image" data-hero-image="Bangkok" data-src="assets/bangkok-after-dark.jpg" width="1050" height="700" alt="" decoding="async" draggable="false" />
                     <span class="hero-reflection"></span>
+                    <span class="hero-window-shade"></span>
                   </div>
                 </div>
                 <span class="hero-compass">✦</span>
